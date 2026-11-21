@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core" xmlns:p="http://primefaces.org/ui" xmlns:ui="jakarta.faces.facelets">
+<f:view>
+	<h:head>
+		<title>Ikusi eskaintza</title>
+		<h:outputStylesheet library="css" name="style.css" />
+	</h:head>
+	<h:body>
+		<h:form styleClass="ikusi-form"> 
+			<div class="eremuak-ezker">
+				<div class="eremua">
+					<p:outputLabel for="tituloa" value="Tituloa: "/>
+					<p:inputText styleClass="readonly" id="tituloa" value="#{bilatu.aukeratutakoEskaintza.title}" readonly="true"/>
+				</div>
+				
+				<div class="eremua">
+					<p:outputLabel for="deskripzioa" value="Deskripzioa: "/>
+					<p:inputTextarea styleClass="readonly" id="deskripzioa" value="#{bilatu.aukeratutakoEskaintza.description}" readonly="true"/>
+				</div>
+				
+				<div class="eremua">
+					<p:outputLabel for="prezioa" value="Prezioa: "/>
+					<p:inputText styleClass="readonly" id="prezioa" value="#{bilatu.aukeratutakoEskaintza.price}" readonly="true"/>
+				</div>
+				
+				<div class="eremua">
+					<p:outputLabel for="egoera" value="Egoera: " />
+					<p:inputText styleClass="readonly" id="egoera" value="#{bilatu.egoeraToString()}" readonly="true"/>
+					
+				</div>
+				
+				<div class="eremua botoiak">
+					<p:button id="atzera-botoia" value="Atzera joan" outcome="BilatuEskaintzak"/>
+				</div>
+			</div>
+			
+			<div class="eremuak-eskuin">
+				<h:panelGroup id="irudia" styleClass="irudia #{not empty bilatu.file64 ? 'irudia-kargatuta' : ''}" layout="block">
+					<h:outputText value="Eskaintza honek ez du argazkirik" rendered="#{empty bilatu.file64}" />
+					<h:graphicImage value="#{bilatu.file64}" width="450px" rendered="#{not empty bilatu.file64}"/>
+				</h:panelGroup>
+				
+				<div class="eremua">
+				<p:outputLabel for="data" value="Argitarapen data: " />
+					<h:outputText id="data" value="#{bilatu.aukeratutakoEskaintza.publicationDate}">
+						<f:convertDateTime pattern="yyyy/MM/dd HH:mm" timeZone="Europe/Madrid" />
+					</h:outputText>
+				</div>
+			</div>
+			<p:messages id="mezuak" styleClass="mezuak"/>
+		</h:form>
+	</h:body>
+</f:view>
+</html>

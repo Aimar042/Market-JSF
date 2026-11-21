@@ -1,7 +1,12 @@
 package eredua.bean;
 
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
 import java.io.Serializable;
+import java.util.Base64;
 import java.util.List;
+
+import javax.imageio.ImageIO;
 
 import businessLogic.BLFacade;
 import domain.Sale;
@@ -20,6 +25,20 @@ public class BilatuEskaintzakBean implements Serializable {
 	private String tituloa;
 	private boolean bilatua = false;
 	private Sale aukeratutakoEskaintza;
+	private String file64;
+	private Integer azkenEskaintzaId;
+	
+	public String egoeraToString() {
+		if(aukeratutakoEskaintza.getStatus() == 0) {
+			return "Berria";
+		} else if(aukeratutakoEskaintza.getStatus() == 1) {
+			return "Oso ona";
+		} else if(aukeratutakoEskaintza.getStatus() == 2) {
+			return "Egokia";
+		} else {
+			return "Txarra";
+		}
+	}
 	
 	public String atzeraEgin() {
 		this.eskaintzak = null;
@@ -33,9 +52,31 @@ public class BilatuEskaintzakBean implements Serializable {
 		this.bilatua = true;
 	}
 	
-	public String bistaratuEskaintza() {
-		System.out.println("Click egin da");
+	public String bistaratuEskaintza(Sale eskaintza) {
+		this.aukeratutakoEskaintza = eskaintza;
 		return "bistaratu";
+	}
+	
+	public String getFile64() {
+		if (aukeratutakoEskaintza == null || aukeratutakoEskaintza.getFile() == null) {
+			return null;
+		}
+		try {
+			if (!aukeratutakoEskaintza.getSaleNumber().equals(azkenEskaintzaId)) {
+				azkenEskaintzaId = aukeratutakoEskaintza.getSaleNumber();
+				file64 = null;
+			}
+			BufferedImage img = (BufferedImage) facadeBL.downloadImage(aukeratutakoEskaintza.getFile());
+			if(img == null) {
+				return null;
+			}
+			ByteArrayOutputStream baos = new ByteArrayOutputStream();
+			ImageIO.write(img, "png", baos);
+			return "data:image/png;base64," + Base64.getEncoder().encodeToString(baos.toByteArray());
+		} catch (Exception e) {
+			e.printStackTrace();
+			return null;
+		}
 	}
 	
 	public boolean getBilatua() {

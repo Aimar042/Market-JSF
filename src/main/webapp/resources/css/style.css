@@ -45,6 +45,14 @@ body {
     margin-top: 1.5rem;
 }
 
+.ikusi-form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 5rem;
+}
+
 .eremuak-ezker, .eremuak-eskuin {
     display: flex;
     flex-direction: column;
@@ -85,4 +93,12 @@ body {
 
 .igo-botoia .ui-fileupload-content {
     display: none !important;
+}
+
+.readonly{
+	cursor: default !important; 
+    user-select: none;
+    background-color: #f8f9fa !important;
+    pointer-events: none;
+    width: 300px;
 }
