@@ -1,7 +1,14 @@
 package dataAccess;
 
+import java.awt.Graphics2D;
+import java.awt.image.BufferedImage;
 import java.io.File;
+import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
+
+import javax.imageio.ImageIO;
 
 import configuration.UtilDate;
 import domain.Sale;
@@ -10,12 +17,15 @@ import exceptions.FileNotUploadedException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 
 public class HibernateDataAccess {
     private static final int baseSize = 160;
     private static final String basePath="src/main/resources/images/";
     
-    public HibernateDataAccess() {}
+    public HibernateDataAccess() {
+    	initializeDB();
+    }
 
     //TODO:Mirar si poner una llamada explicita desde el BLFacadeImplementation o mantenerlo como estaba y añadirlo al constructor
     public void initializeDB(){
@@ -62,20 +72,6 @@ public class HibernateDataAccess {
 		}
 	}
     
-    /**
-	 * This method creates/adds a product to a seller
-	 * 
-	 * @param title of the product
-	 * @param description of the product
-	 * @param status 
-	 * @param selling price
-	 * @param category of a product
-	 * @param publicationDate
-	 * @return Product
- 	 * @throws SaleAlreadyExistException if the same product already exists for the seller
-	 * @throws ParamNullException 
-	 */
-    
     //Dataren salbuespena kendu dut, data aukeratzeko kalendarioak ez baitu uzten data hauek aukeratzen
 	public Sale createSale(String title, String description, int status, float price,  Date pubDate, String sellerEmail, File file) throws  ParamNullException, SaleAlreadyExistException, ParamNullException, FileNotUploadedException {
 		EntityManager em = JPAUtil.getEntityManager();
@@ -116,4 +112,56 @@ public class HibernateDataAccess {
 			em.close();
 		}
 	}
+	
+	public List<Sale> getSales(String desc) {
+		System.out.println(">> DataAccess: getProducts=> from= "+desc);
+		EntityManager em = JPAUtil.getEntityManager();
+		try {
+			TypedQuery<Sale> query = em.createQuery("SELECT s FROM Sale s WHERE s.title LIKE ?1",Sale.class);   
+			query.setParameter(1, "%"+desc+"%");
+		 	return query.getResultList();
+		} catch(Exception e) {
+			e.printStackTrace();
+			return new ArrayList<>();
+		} finally {
+			em.close();
+		}
+	}
+	
+	public List<Sale> getPublishedSales(String desc, Date pubDate) {
+		System.out.println(">> DataAccess: getProducts=> from= "+desc);
+		EntityManager em = JPAUtil.getEntityManager();
+		try {
+			TypedQuery<Sale> query = em.createQuery("SELECT s FROM Sale s WHERE s.title LIKE ?1 AND s.pubDate <=?2",Sale.class);   
+			query.setParameter(1, "%"+desc+"%");
+			query.setParameter(2,pubDate);
+		 	return query.getResultList();
+		} catch (Exception e) {
+			e.printStackTrace();
+			return new ArrayList<>();
+		} finally {
+			em.close();
+		}
+	}
+	
+	public BufferedImage getFile(String fileName) {
+		File file=new File(basePath+fileName);
+		BufferedImage targetImg=null;
+		try {
+             targetImg = rescale(ImageIO.read(file));
+        } catch (IOException ex) {
+            //Logger.getLogger(MainAppFrame.class.getName()).log(Level.SEVERE, null, ex);
+        }
+		return targetImg;
+
+	}
+	
+	public BufferedImage rescale(BufferedImage originalImage) {
+		System.out.println("rescale "+originalImage);
+        BufferedImage resizedImage = new BufferedImage(baseSize, baseSize, BufferedImage.TYPE_INT_RGB);
+        Graphics2D g = resizedImage.createGraphics();
+        g.drawImage(originalImage, 0, 0, baseSize, baseSize, null);
+        g.dispose();
+        return resizedImage;
+    }
 }

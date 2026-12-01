@@ -30,7 +30,7 @@ public interface BLFacade  {
 	 * @param publicationDate
 	 * @return Sale
 	 */
-	public Sale createSale(String title, String description, int status, float price, Date pubDate, String sellerEmail, File file) throws  ParamNullException, MustBeLaterThanTodayException, SaleAlreadyExistException;
+	public Sale createSale(String title, String description, int status, float price, Date pubDate, String sellerEmail, File file) throws  ParamNullException, SaleAlreadyExistException, ParamNullException, FileNotUploadedException;
 	
 	
 	/**

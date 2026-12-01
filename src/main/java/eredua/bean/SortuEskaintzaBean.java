@@ -8,7 +8,7 @@ import org.primefaces.event.FileUploadEvent;
 import org.primefaces.model.file.UploadedFile;
 
 import businessLogic.BLFacade;
-import exceptions.MustBeLaterThanTodayException;
+import exceptions.FileNotUploadedException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
 import jakarta.faces.application.FacesMessage;
@@ -56,18 +56,19 @@ public class SortuEskaintzaBean implements Serializable{
 			FacesContext context = FacesContext.getCurrentInstance();
 			context.getExternalContext().getFlash().setKeepMessages(true);
 			context.addMessage(null, new FacesMessage("Eskaintza ondo sortu da!"));	
+			return "ok";
 		} catch (ParamNullException e) {
 			FacesContext.getCurrentInstance().addMessage(null,
 					new FacesMessage(FacesMessage.SEVERITY_ERROR, "Balioak ezin dira hutsak izan, idatzi balio guztiak mesedez", null));
-		} catch (MustBeLaterThanTodayException e) {
-			FacesContext.getCurrentInstance().addMessage(null,
-					new FacesMessage(FacesMessage.SEVERITY_ERROR, "Data gaur edo beranduago izan behar du", null));
 		} catch (SaleAlreadyExistException e) {
 			FacesContext.getCurrentInstance().addMessage(null,
 					new FacesMessage(FacesMessage.SEVERITY_ERROR,"Eskaintza jadanik sortua dago",null));
+		} catch (FileNotUploadedException e) {
+			FacesContext.getCurrentInstance().addMessage(null,
+					new FacesMessage(FacesMessage.SEVERITY_ERROR, "Argazkia igotzea derrigorrezkoa da", null));
 		}
 		
-		return "ok";
+		return null;
 	}
 	
 	public void kargatuIrudia() {
