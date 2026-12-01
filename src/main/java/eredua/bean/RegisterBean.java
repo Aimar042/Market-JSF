@@ -5,7 +5,7 @@ import java.io.Serializable;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Named;
 
-@Named("bilatu")
+@Named("register")
 @RequestScoped
 public class RegisterBean implements Serializable {
 

@@ -29,7 +29,7 @@ public class Seller implements Serializable {
 	public Seller(String email, String name, String password) {
 		this.email = email;
 		this.name = name;
-		this.password = password;
+		this.setPassword(password);
 	}
 	
 	
@@ -113,6 +113,14 @@ public class Seller implements Serializable {
 	}*/
 
 	public Sale removeSale (String title, String description) {return null;}
+
+	public String getPassword() {
+		return password;
+	}
+
+	public void setPassword(String password) {
+		this.password = password;
+	}
 	
 	
 }

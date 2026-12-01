@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core" xmlns:p="http://primefaces.org/ui" xmlns:ui="jakarta.faces.facelets">
+<f:view>
+	<h:head>
+		<title>Login</title>
+		<h:outputStylesheet library="css" name="style.css" />
+	</h:head>
+	<h:body>
+		<h:form styleClass="login-form">
+			<h2>Saioa hasi</h2>
+			
+			<div class="datuak">
+				<div class="eremua">
+					<p:outputLabel for="email" value="Korreoa: "/>
+					<p:inputText id="email" required="true" requiredMessage="Idatzi korreo bat mesedez" value="#{login.email}"/>
+				</div>
+				
+				<div class="eremua">
+					<p:outputLabel for="pass" value="Pasahitza: "/>
+					<p:password id="pass" required="true" requiredMessage="Idatzi pasahitza mesedez" value="#{login.password}"/>
+				</div>
+				<p:commandButton styleClass="botoia" value="Saioa hasi" action="#{login.loginEgin()}" update="mezuak"/>
+				<p:commandButton id="atzera-botoia" value="Atzera joan" action="#{login.atzeraEgin()}" process="@this"/>
+			</div>
+			<p:messages id="mezuak" styleClass="mezuak"/>
+			
+		</h:form>
+	</h:body>
+</f:view>
+</html>
