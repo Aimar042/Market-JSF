@@ -1,17 +1,23 @@
 package dataAccess;
 
+import java.io.File;
 import java.util.Date;
 
 import configuration.UtilDate;
+import domain.Sale;
 import domain.Seller;
+import exceptions.FileNotUploadedException;
+import exceptions.ParamNullException;
+import exceptions.SaleAlreadyExistException;
 import jakarta.persistence.EntityManager;
-import jakarta.persistence.EntityManagerFactory;
 
 public class HibernateDataAccess {
     private static final int baseSize = 160;
     private static final String basePath="src/main/resources/images/";
     
+    public HibernateDataAccess() {}
 
+    //TODO:Mirar si poner una llamada explicita desde el BLFacadeImplementation o mantenerlo como estaba y añadirlo al constructor
     public void initializeDB(){
 		EntityManager em = JPAUtil.getEntityManager();
 		em.getTransaction().begin();
@@ -51,6 +57,63 @@ public class HibernateDataAccess {
 		}
 		catch (Exception e){
 			e.printStackTrace();
+		} finally {
+			em.close();
+		}
+	}
+    
+    /**
+	 * This method creates/adds a product to a seller
+	 * 
+	 * @param title of the product
+	 * @param description of the product
+	 * @param status 
+	 * @param selling price
+	 * @param category of a product
+	 * @param publicationDate
+	 * @return Product
+ 	 * @throws SaleAlreadyExistException if the same product already exists for the seller
+	 * @throws ParamNullException 
+	 */
+    
+    //Dataren salbuespena kendu dut, data aukeratzeko kalendarioak ez baitu uzten data hauek aukeratzen
+	public Sale createSale(String title, String description, int status, float price,  Date pubDate, String sellerEmail, File file) throws  ParamNullException, SaleAlreadyExistException, ParamNullException, FileNotUploadedException {
+		EntityManager em = JPAUtil.getEntityManager();
+		System.out.println(">> DataAccess: createSale=> title= "+title+" seller="+sellerEmail);
+		if (title==null || description==null || pubDate==null || sellerEmail==null)
+			throw new ParamNullException("ERROR, inongo parametrorik ezin da null izan");
+		if (file==null)
+			throw new FileNotUploadedException("ERROR, argazkia bat igo behar da");
+		
+		try {
+			em.getTransaction().begin();
+			
+			Seller seller = em.find(Seller.class, sellerEmail);
+			
+			if (seller == null) {
+				em.getTransaction().rollback();
+				return null;
+			}
+			
+			if (seller.doesSaleExists( title)) {
+				em.getTransaction().rollback();
+				throw new SaleAlreadyExistException("ERROR, Eskaintza jada existizen da");
+			}
+
+			Sale sale = seller.addSale(title, description, status, price, pubDate, file);
+
+			em.getTransaction().commit();
+			System.out.println("sale stored "+sale+ " "+seller);
+
+			return sale;
+		} catch (Exception e) {
+			if (em.getTransaction().isActive()) {
+		        em.getTransaction().rollback();
+		    }
+			e.printStackTrace();
+			return null;
+		} finally {
+			em.close();
 		}
 	}
 }
