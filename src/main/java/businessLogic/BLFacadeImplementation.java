@@ -6,10 +6,13 @@ import java.util.List;
 
 import dataAccess.HibernateDataAccess;
 import domain.Sale;
+import domain.Seller;
 import exceptions.FileNotUploadedException;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
+import exceptions.UserAlreadyExistException;
+import exceptions.UserNotExistException;
 
 import java.awt.image.BufferedImage;
 import java.awt.Image;
@@ -87,5 +90,14 @@ public class BLFacadeImplementation implements BLFacade {
 		}
 		return null;
 	}
+	
+	public Seller register(String email, String name, String password) throws UserAlreadyExistException{
+		Seller sel = dbManager.register(email, name, password);
+		return sel;
+	}
 
+	public Seller login(String email, String password) throws UserNotExistException{
+		Seller sel = dbManager.login(email, password);
+		return sel;
+	}
 }

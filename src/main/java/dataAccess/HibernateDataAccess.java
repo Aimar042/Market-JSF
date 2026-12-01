@@ -16,6 +16,8 @@ import domain.Seller;
 import exceptions.FileNotUploadedException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
+import exceptions.UserAlreadyExistException;
+import exceptions.UserNotExistException;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.TypedQuery;
 
@@ -27,7 +29,6 @@ public class HibernateDataAccess {
     	initializeDB();
     }
 
-    //TODO:Mirar si poner una llamada explicita desde el BLFacadeImplementation o mantenerlo como estaba y añadirlo al constructor
     public void initializeDB(){
 		EntityManager em = JPAUtil.getEntityManager();
 		em.getTransaction().begin();
@@ -35,9 +36,9 @@ public class HibernateDataAccess {
 		try { 
 	       
 		    //Create sellers 
-			Seller seller1=new Seller("seller1@gmail.com","Aitor Fernandez");
-			Seller seller2=new Seller("seller22@gmail.com","Ane Gaztañaga");
-			Seller seller3=new Seller("seller3@gmail.com","Test Seller");
+			Seller seller1=new Seller("seller1@gmail.com","Aitor Fernandez", "1234");
+			Seller seller2=new Seller("seller22@gmail.com","Ane Gaztañaga", "1234");
+			Seller seller3=new Seller("seller3@gmail.com","Test Seller", "1234");
 
 			
 			//Create products
@@ -164,4 +165,49 @@ public class HibernateDataAccess {
         g.dispose();
         return resizedImage;
     }
+	
+	public Seller register(String email, String name, String password) throws UserAlreadyExistException{
+		System.out.println(">> DataAccess: register=> email= " + email + " name= " + name);
+		EntityManager em = JPAUtil.getEntityManager();
+		try {
+			em.getTransaction().begin();
+			Seller exist = em.find(Seller.class, email);
+			
+			if (exist != null) {
+				em.getTransaction().rollback();
+				throw new UserAlreadyExistException();
+			}
+			
+			Seller sel = new Seller(email, name, password);
+			em.persist(sel);
+			em.getTransaction().commit();
+			return sel;
+		} catch(Exception e) {
+			if (em.getTransaction().isActive()) {
+				em.getTransaction().rollback();
+			}
+			e.printStackTrace();
+			return null;
+		} finally {
+			em.close();
+		}
+	}
+	
+	public Seller login(String email, String password) throws UserNotExistException {
+		System.out.println(">> DataAccess: login=> email= " + email);
+		EntityManager em = JPAUtil.getEntityManager();
+		
+		try {
+			Seller sel = em.find(Seller.class, email);
+			if (sel != null) {
+				return sel;
+			}
+			throw new UserNotExistException();
+		} catch (Exception e) {
+			e.printStackTrace();
+			return null;
+		} finally {
+			em.close();
+		}
+	}
 }

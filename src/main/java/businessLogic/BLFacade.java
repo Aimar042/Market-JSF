@@ -5,10 +5,13 @@ import java.util.Date;
 import java.util.List;
 
 import domain.Sale;
+import domain.Seller;
 import exceptions.FileNotUploadedException;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
+import exceptions.UserAlreadyExistException;
+import exceptions.UserNotExistException;
 
 import java.awt.image.BufferedImage;
 import java.awt.Image;
@@ -59,6 +62,10 @@ public interface BLFacade  {
 	
 		
 	public Image downloadImage(String imageName);
+	
+	public Seller register(String email, String name, String password) throws UserAlreadyExistException;
+	
+	public Seller login(String email, String password) throws UserNotExistException;
 	
 
 	
