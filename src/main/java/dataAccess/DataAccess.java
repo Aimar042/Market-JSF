@@ -17,7 +17,6 @@ import javax.persistence.EntityManagerFactory;
 import javax.persistence.Persistence;
 import javax.persistence.TypedQuery;
 
-import configuration.ConfigXML;
 import configuration.UtilDate;
 import domain.Seller;
 import domain.Sale;

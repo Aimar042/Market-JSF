@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 @Entity
 public class Seller implements Serializable {
@@ -18,7 +18,7 @@ public class Seller implements Serializable {
 	@Id 
 	private String email;
 	private String name; 
-	@OneToMany(fetch=FetchType.EAGER, cascade=CascadeType.PERSIST)
+	@OneToMany(mappedBy="seller", fetch=FetchType.EAGER, cascade=CascadeType.PERSIST)
 	private List<Sale> sales=new ArrayList<Sale>();
 
 	public Seller() {
@@ -100,7 +100,7 @@ public class Seller implements Serializable {
 		if (getClass() != obj.getClass())
 			return false;
 		Seller other = (Seller) obj;
-		if (email != other.email)
+		if (!email.equals(other.email))
 			return false;
 		return true;
 	}
