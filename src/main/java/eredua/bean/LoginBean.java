@@ -12,8 +12,8 @@ import jakarta.inject.Named;
 
 @Named("login")
 @SessionScoped
-public class LoginBean implements Serializable{
-	
+public class LoginBean implements Serializable {
+
 	private static final long serialVersionUID = 1L;
 	private BLFacade facadeBL = FacadeBean.getBusinessLogic();
 	private String email;
@@ -28,29 +28,37 @@ public class LoginBean implements Serializable{
 						new FacesMessage(FacesMessage.SEVERITY_ERROR, "Pasahitza ez da zuzena", null));
 				return null;
 			}
-			FacesContext context = FacesContext.getCurrentInstance();
-			context.getExternalContext().getFlash().setKeepMessages(true);
-			context.addMessage(null, new FacesMessage("Kaixo " + seller.getName()));	
-			return "login"; //TODO: Hacer el faces config de este outcome
-		} catch(UserNotExistException e ) {
-			FacesContext.getCurrentInstance().addMessage(null,
-					new FacesMessage(FacesMessage.SEVERITY_ERROR, "Korreoa ez da zuzena edo ez da erabiltzailerik existitzen", null));
+			return "login";
+		} catch (UserNotExistException e) {
+			FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR,
+					"Korreoa ez da zuzena edo ez da erabiltzailerik existitzen", null));
 			return null;
 		}
-		
 	}
+
+	public boolean isLogged() {
+		return this.seller != null;
+	}
+
+	public String logOut() {
+		FacesContext.getCurrentInstance().getExternalContext().invalidateSession();
+		return "logout";
+	}
+
 	public Seller getSeller() {
 		return seller;
 	}
+
 	public void setSeller(Seller seller) {
 		this.seller = seller;
 	}
+
 	public String atzeraEgin() {
 		this.email = null;
 		this.password = null;
 		return "atzeralog";
 	}
-	
+
 	public String getEmail() {
 		return email;
 	}

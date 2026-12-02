@@ -4,36 +4,69 @@
 	xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
 https://jakarta.ee/xml/ns/jakartaee/web-facesconfig_3_0.xsd"
 	version="3.0">
+	
+	<!-- Eskaintza baten sorketa ongi doanenan Main orrira itzultzeko -->
 	<navigation-rule>
 		<display-name>SortuEskaintza.xhtml</display-name>
 		<from-view-id>/SortuEskaintza.xhtml</from-view-id>
 		<navigation-case>
 			<from-outcome>ok</from-outcome>
 			<to-view-id>/Main.xhtml</to-view-id>
+			<redirect/>
 		</navigation-case>
 	</navigation-rule>
+	
+	<!-- BIlatu eskaintzak orrian oferta batean klik egiten denean hau bistaratzeko -->
 	<navigation-rule>
 		<display-name>BilatuEskaintzak.xhtml</display-name>
 		<from-view-id>/BilatuEskaintzak.xhtml</from-view-id>
 		<navigation-case>
 			<from-outcome>bistaratu</from-outcome>
 			<to-view-id>/EskaintzaBistaratu.xhtml</to-view-id>
+			<redirect/>
 		</navigation-case>
 	</navigation-rule>
+	
+	<!-- Bilatu eskaintzak orritik atzera joateko -->
 	<navigation-rule>
 		<display-name>BilatuEskaintzak.xhtml</display-name>
 		<from-view-id>/BilatuEskaintzak.xhtml</from-view-id>
 		<navigation-case>
 			<from-outcome>atzera</from-outcome>
 			<to-view-id>/Main.xhtml</to-view-id>
+			<redirect/>
 		</navigation-case>
 	</navigation-rule>
+	
+	<!-- Login orritik atzera joateko -->
 	<navigation-rule>
 		<display-name>Login.xhtml</display-name>
 		<from-view-id>/Login.xhtml</from-view-id>
 		<navigation-case>
 			<from-outcome>atzeralog</from-outcome>
-			<to-view-id>/Main.xhtml</to-view-id> <!-- TODO: Cambiar al que deverdad tien que ir -->
+			<to-view-id>/RegOrLogMain.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+	</navigation-rule>
+	
+	<!-- Login ongi egiten denean -->
+	<navigation-rule>
+		<display-name>Login.xhtml</display-name>
+		<from-view-id>/Login.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>login</from-outcome>
+			<to-view-id>/Main.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+	</navigation-rule>
+	
+	<!-- Log out egin da edozein (*) orritik -->
+	<navigation-rule>
+		<from-view-id>*</from-view-id>
+		<navigation-case>
+			<from-outcome>logout</from-outcome>
+			<to-view-id>/RegOrLogMain.xhtml</to-view-id>
+			<redirect/>
 		</navigation-case>
 	</navigation-rule>
 </faces-config>

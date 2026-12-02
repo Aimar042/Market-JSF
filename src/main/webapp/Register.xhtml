@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core" xmlns:p="http://primefaces.org/ui" xmlns:ui="jakarta.faces.facelets">
+<f:view>
+	<h:head>
+		<title>Register</title>
+		<h:outputStylesheet library="css" name="style.css" />
+	</h:head>
+	<h:body>
+		<h:form styleClass="register-form">
+			<h2>Erregistratu</h2>
+			
+			<div class="datuak">
+				<div class="eremua">
+					<p:outputLabel for="email" value="Korreoa: "/>
+					<p:inputText id="email" required="true" requiredMessage="Idatzi korreo bat mesedez" value="#{register.email}"/>
+				</div>
+				
+				<div class="eremua">
+					<p:outputLabel for="name" value="Izena: "/>
+					<p:inputText id="name" required="true" requiredMessage="Idatzi izen bat mesedez" value="#{register.name}"/>
+				</div>
+				
+				<div class="eremua">
+					<p:outputLabel for="pass" value="Pasahitza: "/>
+					<p:password id="pass" redisplay="true" required="true" requiredMessage="Idatzi pasahitza mesedez" value="#{register.password}">
+						<p:ajax event="keyup" process="pass pass2" update="passMezuak register-botoia" delay="300"/>
+					</p:password>	
+				</div>
+				
+				<div class="eremua">
+					<p:outputLabel for="pass2" value="Errepikatu pasahitza: "/>
+					<p:password id="pass2" redisplay="true" required="true" value="#{register.password2}">
+						<p:ajax event="keyup" process="pass pass2" update="passMezuak register-botoia" delay="300"/>
+					</p:password>
+				</div>
+				
+				<h:panelGroup id="passMezua" layout="block">
+					<h:outputText value="Pasahitzak ez datoz bat"
+								  style="color: #ff6b6b; font-size: 0.9rem;"
+								  rendered="#{register.pasahitzakDesberdinak}" />
+					<h:outputText value="Pasahitzak bat datoz"
+								  style="color: #51cf66; font-size: 0.9rem;"
+								  rendered="#{register.pasahitzakBerdinak}" />
+				</h:panelGroup>
+				
+				<p:commandButton id="register-botoia" styleClass="botoia" value="Erregistratu" action="#{register.registerEgin()}" update="mezuak" isabled="#{not register.pasahitzakBerdinak}"/>
+				<p:commandButton id="atzera-botoia" value="Atzera joan" action="#{register.atzeraEgin()}" process="@this"/>
+			</div>
+			<p:messages id="mezuak" styleClass="mezuak"/>
+			
+		</h:form>
+	</h:body>
+</f:view>
+</html>

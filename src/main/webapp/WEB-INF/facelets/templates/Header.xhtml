@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="jakarta.faces.facelets">
+
+<ui:composition>
+    <h:panelGroup layout="block" styleClass="app-header" rendered="#{login.isLogged()}">
+        <h:form styleClass="header-form">
+            <span class="erabiltzaile-izena">
+                Saioa: <strong>#{login.seller.name}</strong>
+            </span>
+            <p:commandButton value="Saioa itxi" 
+                             action="#{login.logOut()}" 
+                             icon="pi pi-sign-out" 
+                             ajax="false" 
+                             styleClass="ui-button-danger" />
+        </h:form>
+    </h:panelGroup>
+</ui:composition>
+</html>
