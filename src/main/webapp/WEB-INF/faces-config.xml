@@ -69,4 +69,15 @@ https://jakarta.ee/xml/ns/jakartaee/web-facesconfig_3_0.xsd"
 			<redirect/>
 		</navigation-case>
 	</navigation-rule>
+	
+	<!-- Register orritik atzera joateko -->
+	<navigation-rule>
+		<display-name>Register.xhtml</display-name>
+		<from-view-id>/Register.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>atzerareg</from-outcome>
+			<to-view-id>/RegOrLogMain.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+	</navigation-rule>
 </faces-config>

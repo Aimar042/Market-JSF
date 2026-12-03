@@ -24,27 +24,27 @@
 				<div class="eremua">
 					<p:outputLabel for="pass" value="Pasahitza: "/>
 					<p:password id="pass" redisplay="true" required="true" requiredMessage="Idatzi pasahitza mesedez" value="#{register.password}">
-						<p:ajax event="keyup" process="pass pass2" update="passMezuak register-botoia" delay="300"/>
+						<p:ajax event="keyup" process="pass pass2" update="passMezua register-botoia" delay="300"/>
 					</p:password>	
 				</div>
 				
 				<div class="eremua">
 					<p:outputLabel for="pass2" value="Errepikatu pasahitza: "/>
 					<p:password id="pass2" redisplay="true" required="true" value="#{register.password2}">
-						<p:ajax event="keyup" process="pass pass2" update="passMezuak register-botoia" delay="300"/>
+						<p:ajax event="keyup" process="pass pass2" update="passMezua register-botoia" delay="300"/>
 					</p:password>
 				</div>
 				
 				<h:panelGroup id="passMezua" layout="block">
 					<h:outputText value="Pasahitzak ez datoz bat"
 								  style="color: #ff6b6b; font-size: 0.9rem;"
-								  rendered="#{register.pasahitzakDesberdinak}" />
+								  rendered="#{register.passDesberdinak}"/>
 					<h:outputText value="Pasahitzak bat datoz"
 								  style="color: #51cf66; font-size: 0.9rem;"
-								  rendered="#{register.pasahitzakBerdinak}" />
+								  rendered="#{register.passBerdinak}" />
 				</h:panelGroup>
 				
-				<p:commandButton id="register-botoia" styleClass="botoia" value="Erregistratu" action="#{register.registerEgin()}" update="mezuak" isabled="#{not register.pasahitzakBerdinak}"/>
+				<p:commandButton id="register-botoia" styleClass="botoia" value="Erregistratu" action="#{register.registerEgin()}" update="mezuak" disabled="#{not register.passBerdinak}"/>
 				<p:commandButton id="atzera-botoia" value="Atzera joan" action="#{register.atzeraEgin()}" process="@this"/>
 			</div>
 			<p:messages id="mezuak" styleClass="mezuak"/>

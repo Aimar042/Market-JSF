@@ -2,11 +2,11 @@ package eredua.bean;
 
 import java.io.Serializable;
 
-import jakarta.enterprise.context.RequestScoped;
+import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Named;
 
 @Named("register")
-@RequestScoped
+@ViewScoped
 public class RegisterBean implements Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -15,7 +15,22 @@ public class RegisterBean implements Serializable {
 	private String name;
 	private String password;
 	private String password2;
-
+	private boolean passBerdinak;
+	private boolean passDesberdinak;
+	
+	public String atzeraEgin() {
+		this.email = null;
+		this.password = null;
+		return "atzerareg";
+	}
+	
+	public boolean getPassBerdinak() {
+		return password != null && !password.isEmpty() && password.equals(password2);
+	}
+	
+	public boolean getPassDesberdinak() {
+		return password2 != null && !password2.isEmpty() && !password2.equals(password);
+	}
 	public String getEmail() {
 		return email;
 	}
