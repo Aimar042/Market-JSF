@@ -2,7 +2,13 @@ package eredua.bean;
 
 import java.io.Serializable;
 
+import businessLogic.BLFacade;
+import domain.Seller;
+import exceptions.UserAlreadyExistException;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
 import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 @Named("register")
@@ -17,6 +23,11 @@ public class RegisterBean implements Serializable {
 	private String password2;
 	private boolean passBerdinak;
 	private boolean passDesberdinak;
+	private BLFacade facadeBL = FacadeBean.getBusinessLogic();
+	
+	@Inject 
+	private LoginBean loginbean;
+	
 	
 	public String atzeraEgin() {
 		this.email = null;
@@ -24,6 +35,22 @@ public class RegisterBean implements Serializable {
 		return "atzerareg";
 	}
 	
+	public String registerEgin() {
+		
+		try {
+			Seller sel = facadeBL.register(email, name, password);
+			loginbean.setSeller(sel);
+			FacesContext context = FacesContext.getCurrentInstance();
+			context.getExternalContext().getFlash().setKeepMessages(true);
+			context.addMessage(null, new FacesMessage("Erregistratua, ongi etorri " + sel.getName() + "!"));	
+			return "register";
+		} catch (UserAlreadyExistException e) {
+			FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR,
+					"Email honekin usuario bat existitzen da jada", null));
+		}
+		
+		return null;
+	}
 	public boolean getPassBerdinak() {
 		return password != null && !password.isEmpty() && password.equals(password2);
 	}

@@ -210,26 +210,4 @@ public class HibernateDataAccess {
 			em.close();
 		}
 	}
-	
-	public Seller registerEgin(String email, String name, String password) throws UserAlreadyExistException {
-		System.out.println(">> DataAccess: register=> email= " + email + "name= " + name);
-		EntityManager em = JPAUtil.getEntityManager();
-		
-		try {
-			em.getTransaction().begin();
-			Seller sel = em.find(Seller.class, email);
-			if (sel != null) {
-				throw new UserAlreadyExistException();
-			}
-			sel = new Seller(email, name, password);
-		} catch (Exception e) {
-			e.printStackTrace();
-			if (em.getTransaction().isActive())
-				em.getTransaction().rollback();
-			return null;
-		} finally {
-			em.close();
-		}
-		return null;
-	}
 }
