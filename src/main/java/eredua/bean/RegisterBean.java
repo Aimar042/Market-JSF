@@ -46,7 +46,7 @@ public class RegisterBean implements Serializable {
 			return "register";
 		} catch (UserAlreadyExistException e) {
 			FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR,
-					"Email honekin usuario bat existitzen da jada", null));
+					"Email honekin eraviltzaile bat existitzen da jada", null));
 		}
 		
 		return null;

@@ -3,6 +3,7 @@ package eredua.bean;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.Base64;
 import java.util.List;
 
@@ -11,6 +12,7 @@ import javax.imageio.ImageIO;
 import businessLogic.BLFacade;
 import domain.Sale;
 import jakarta.enterprise.context.SessionScoped;
+import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 @Named("bilatu")
@@ -20,13 +22,16 @@ public class BilatuEskaintzakBean implements Serializable {
 	private static final long serialVersionUID = 1L;
 	private BLFacade facadeBL = FacadeBean.getBusinessLogic();
 	private String eskaintzIzena;
-	private List<Sale> eskaintzak;
+	private List<Sale> eskaintzak = new ArrayList<>();
 	private int eskaintzaKop;
 	private String tituloa;
 	private boolean bilatua = false;
 	private Sale aukeratutakoEskaintza;
 	private String file64;
 	private Integer azkenEskaintzaId;
+	
+	@Inject
+	private LoginBean loginbean;
 	
 	public String egoeraToString() {
 		if(aukeratutakoEskaintza.getStatus() == 0) {
@@ -41,13 +46,21 @@ public class BilatuEskaintzakBean implements Serializable {
 	}
 	
 	public String atzeraEgin() {
-		this.eskaintzak = null;
+		this.eskaintzak = new ArrayList<>();
 		this.bilatua = false;
 		return "atzera";
 	}
 	
 	public void bilatu() {
-		eskaintzak = facadeBL.getSales(tituloa);
+		eskaintzak = new ArrayList<>();
+		List<Sale> esk = facadeBL.getSales(tituloa);
+		for (Sale sale : esk) {
+			if(!sale.getSeller().getEmail().equals(loginbean.getEmail())) {
+				eskaintzak.add(sale);
+			}
+		}
+			
+		
 		eskaintzaKop = eskaintzak.size();
 		this.bilatua = true;
 	}

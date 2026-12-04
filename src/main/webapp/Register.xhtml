@@ -15,9 +15,7 @@
 					<p:outputLabel for="email" value="Korreoa: "/>
 					<p:inputText id="email" required="true" requiredMessage="Idatzi korreo bat mesedez" value="#{register.email}" validatorMessage="Korreoaren formatua ez da zuzena">
 						<f:validateRegex pattern=".+@.+\..+" />
-						<p:ajax event="keyup" update="emailMezua"/>
 					</p:inputText>
-					<p:messages id="emailMezua" styleClass="mezuak"/>
 				</div>
 				
 				<div class="eremua">

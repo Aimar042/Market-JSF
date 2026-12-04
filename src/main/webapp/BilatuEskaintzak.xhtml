@@ -29,7 +29,10 @@
 						</p:column>
 						
 						<p:column headerText="Prezioa" style="text-align: center;">
-							<h:outputText value="#{eskaintza.price}"/>
+							<h:outputText value="#{eskaintza.price}">
+								<f:convertNumber pattern="0.##" />
+							</h:outputText>
+							<h:outputText value=" €" />
 						</p:column>
 						
 						<p:column headerText="Argitarapen eguna" style="text-align: center;">

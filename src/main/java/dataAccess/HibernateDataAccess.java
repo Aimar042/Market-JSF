@@ -182,6 +182,8 @@ public class HibernateDataAccess {
 			em.persist(sel);
 			em.getTransaction().commit();
 			return sel;
+		} catch (UserAlreadyExistException e) {
+			throw e;
 		} catch(Exception e) {
 			if (em.getTransaction().isActive()) {
 				em.getTransaction().rollback();
@@ -203,6 +205,8 @@ public class HibernateDataAccess {
 				return sel;
 			}
 			throw new UserNotExistException();
+		} catch (UserNotExistException e) {
+			throw e;
 		} catch (Exception e) {
 			e.printStackTrace();
 			return null;

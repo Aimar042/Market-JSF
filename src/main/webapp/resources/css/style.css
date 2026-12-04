@@ -96,6 +96,74 @@ body {
     width: 100%;
 }
 
+.register-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: calc(100% - 2rem);
+    max-width: 550px;
+    min-height: calc(100vh - 6rem);
+    margin: 0 auto;
+}
+
+.register-form h2 {
+    margin: 0 0 1.5rem 0;
+    text-align: center;
+}
+
+.register-form .eremua {
+    display: grid;
+    grid-template-columns: minmax(150px, 190px) minmax(0, 250px);
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
+    margin-bottom: 0.75rem;
+}
+
+.register-form .eremua label {
+    text-align: right;
+}
+
+.register-form .datuak {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+    width: 100%;
+}
+
+.register-form .datuak > div:not(.eremua) {
+    width: 100%;
+    text-align: center;
+}
+
+.register-form .datuak > #passMezua {
+    min-height: 1.25rem;
+    margin-top: -0.5rem;
+}
+
+.register-form .datuak > button,
+.register-form .datuak > .ui-button {
+    align-self: center;
+}
+
+.register-form .botoia,
+.register-form [id$="atzera-botoia"] {
+    width: 200px;
+}
+
+.register-form .datuak {
+    gap: 1.2rem;
+}
+
+.register-form .mezuak {
+    width: 100%;
+    margin-top: 1.5rem;
+    text-align: left;
+}
+
 .app-header {
    position: sticky;
     top: 0;

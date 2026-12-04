@@ -30,6 +30,7 @@ public class LoginBean implements Serializable {
 			}
 			return "login";
 		} catch (UserNotExistException e) {
+			System.out.println("Es inutil");
 			FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR,
 					"Korreoa ez da zuzena edo ez da erabiltzailerik existitzen", null));
 			return null;

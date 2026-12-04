@@ -18,7 +18,9 @@
 								 required="true"
 								 requiredMessage="Eskaintzak titulu bat eduki behar du" 
 								 value="#{sortu.tituloa}"
-					/>
+					>
+						<p:ajax event="blur" process="@this" update="mezuak"/>
+					</p:inputText>
 				</div>
 				
 				<div class="eremua">
@@ -27,7 +29,9 @@
 									 required="true"
 								 	 requiredMessage="Eskaintzak deskripzio bat eduki behar du" 
 									 value="#{sortu.deskripzioa}"
-					/>
+					>
+						<p:ajax event="blur" process="@this" update="mezuak"/>
+					</p:inputTextarea>
 				</div>
 				
 				<div class="eremua">
@@ -39,6 +43,7 @@
 								 requiredMessage="Eskaintzak prezio bat eduki behar du" 
 								 value="#{sortu.prezioa}">
 						<f:validateDoubleRange minimum="0.01"/>
+						<p:ajax event="blur" process="@this" update="mezuak"/>
 					</p:inputText>
 				</div>
 				

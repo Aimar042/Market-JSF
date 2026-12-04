@@ -13,7 +13,9 @@
 			<div class="datuak">
 				<div class="eremua">
 					<p:outputLabel for="email" value="Korreoa: "/>
-					<p:inputText id="email" required="true" requiredMessage="Idatzi korreo bat mesedez" value="#{login.email}"/>
+					<p:inputText id="email" required="true" requiredMessage="Idatzi korreo bat mesedez" value="#{login.email}" validatorMessage="Korreoaren formatua ez da zuzena">
+						<f:validateRegex pattern=".+@.+\..+" />
+					</p:inputText>
 				</div>
 				
 				<div class="eremua">
