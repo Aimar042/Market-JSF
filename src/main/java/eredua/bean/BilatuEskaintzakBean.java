@@ -55,7 +55,7 @@ public class BilatuEskaintzakBean implements Serializable {
 		eskaintzak = new ArrayList<>();
 		List<Sale> esk = facadeBL.getSales(tituloa);
 		for (Sale sale : esk) {
-			if(!sale.getSeller().getEmail().equals(loginbean.getEmail())) {
+			if(!sale.getSeller().getEmail().equals(loginbean.getEmail()) && !sale.isPurchased()) {
 				eskaintzak.add(sale);
 			}
 		}

@@ -21,7 +21,8 @@ public class Seller implements Serializable {
 	private String password;
 	@OneToMany(mappedBy="seller", fetch=FetchType.EAGER, cascade=CascadeType.PERSIST)
 	private List<Sale> sales=new ArrayList<Sale>();
-
+	private List<Sale> purchases = new ArrayList<Sale>();
+	
 	public Seller() {
 		super();
 	}

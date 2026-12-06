@@ -5,12 +5,15 @@ import java.util.Date;
 import java.util.List;
 
 import dataAccess.HibernateDataAccess;
+import domain.Purchase;
 import domain.Sale;
 import domain.Seller;
 import exceptions.FileNotUploadedException;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
+import exceptions.SaleAlreadyPurchasedException;
+import exceptions.SaleNotExistException;
 import exceptions.UserAlreadyExistException;
 import exceptions.UserNotExistException;
 
@@ -100,4 +103,15 @@ public class BLFacadeImplementation implements BLFacade {
 		Seller sel = dbManager.login(email, password);
 		return sel;
 	}
+	
+	public Purchase buySale(String email, Integer saleNum) throws SaleNotExistException, UserNotExistException, SaleAlreadyPurchasedException {
+		Purchase pur = dbManager.buySale(email, saleNum);
+		return pur;
+	}
+	
+	public List<Purchase> getPurchases(String title) {
+		List<Purchase> rides = dbManager.getPurchases(title);
+		return rides;
+	}
+
 }

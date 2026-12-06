@@ -8,6 +8,7 @@
 		<!-- Entitate-klaseak -->
 		<class>domain.Sale</class>
 		<class>domain.Seller</class>
+		<class>domain.Purchase</class>
 		<properties>
 			<property name="jakarta.persistence.jdbc.driver"
 				value="org.mariadb.jdbc.Driver" />
@@ -19,7 +20,7 @@
 			<!-- Hibernateko propietateak -->
 			<property name="hibernate.dialect"
 				value="org.hibernate.dialect.MariaDBDialect" />
-			<property name="hibernate.hbm2ddl.auto" value="create" />
+			<property name="hibernate.hbm2ddl.auto" value="update" />
 			<property name="hibernate.connection.autocommit"
 				value="false" />
 			<property name="hibernate.connection.pool_size" value="1" />

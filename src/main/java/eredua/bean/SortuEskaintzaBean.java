@@ -14,6 +14,7 @@ import exceptions.SaleAlreadyExistException;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 @Named("sortu")
@@ -30,7 +31,9 @@ public class SortuEskaintzaBean implements Serializable{
 	private String tituloa;
 	private String deskripzioa;
 	private Float prezioa;
-	private Date minDate;
+	
+	@Inject
+	private LoginBean loginbean;
 	
 	
 	public String sortuEskaintza() {
@@ -52,7 +55,7 @@ public class SortuEskaintzaBean implements Serializable{
 		}
 		
 		try {
-			facadeBL.createSale(tituloa, deskripzioa, status, prezioa, data, "seller1@gmail.com", targetFile);
+			facadeBL.createSale(tituloa, deskripzioa, status, prezioa, data, loginbean.getEmail(), targetFile);
 			FacesContext context = FacesContext.getCurrentInstance();
 			context.getExternalContext().getFlash().setKeepMessages(true);
 			context.addMessage(null, new FacesMessage("Eskaintza ondo sortu da!"));	

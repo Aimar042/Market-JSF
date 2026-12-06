@@ -21,6 +21,7 @@ public class Sale implements Serializable {
 	private String fileName;
 	@ManyToOne
 	private Seller seller;  
+	private boolean purchased;
 	
 	public Sale(){
 		super();
@@ -208,6 +209,14 @@ public class Sale implements Serializable {
 	
 	public String toString(){
 		return saleNumber+";"+title+";"+price;  
+	}
+
+	public boolean isPurchased() {
+		return purchased;
+	}
+
+	public void setPurchased(boolean purchased) {
+		this.purchased = purchased;
 	}
 
 

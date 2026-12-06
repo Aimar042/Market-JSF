@@ -11,11 +11,14 @@ import java.util.List;
 import javax.imageio.ImageIO;
 
 import configuration.UtilDate;
+import domain.Purchase;
 import domain.Sale;
 import domain.Seller;
 import exceptions.FileNotUploadedException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
+import exceptions.SaleAlreadyPurchasedException;
+import exceptions.SaleNotExistException;
 import exceptions.UserAlreadyExistException;
 import exceptions.UserNotExistException;
 import jakarta.persistence.EntityManager;
@@ -26,7 +29,6 @@ public class HibernateDataAccess {
     private static final String basePath="src/main/resources/images/";
     
     public HibernateDataAccess() {
-    	initializeDB();
     }
 
     public void initializeDB(){
@@ -45,9 +47,9 @@ public class HibernateDataAccess {
 			Date today = UtilDate.trim(new Date());
 		
 			
-			seller1.addSale("futbol baloia", "oso polita, gutxi erabilita", 10, 2,  today, null);
-			seller1.addSale("salomon mendiko botak", "44 zenbakia, 3 ateraldi",20,  2,  today, null);
-			seller1.addSale("samsung 42\" telebista", "berria, erabili gabe", 175, 1,  today, null);
+			seller1.addSale("futbol baloia", "oso polita, gutxi erabilita", 2, 10,  today, null);
+			seller1.addSale("salomon mendiko botak", "44 zenbakia, 3 ateraldi",2, 20,  today, null);
+			seller1.addSale("samsung 42\" telebista", "berria, erabili gabe", 1, 175,  today, null);
 
 
 			seller2.addSale("imac 27", "7 urte, dena ondo dabil", 1, 200,today, null);
@@ -210,6 +212,63 @@ public class HibernateDataAccess {
 		} catch (Exception e) {
 			e.printStackTrace();
 			return null;
+		} finally {
+			em.close();
+		}
+	}
+	
+	public Purchase buySale(String email, Integer saleNum) throws SaleNotExistException, UserNotExistException, SaleAlreadyPurchasedException{
+		System.out.println(">> DataAccess: buy=> email= " + email + " saleNum= " + saleNum);
+		EntityManager em = JPAUtil.getEntityManager();
+		
+		try {
+			em.getTransaction().begin();
+			Seller buyer = em.find(Seller.class, email);
+			if (buyer == null) {
+				throw new UserNotExistException();
+			}
+			
+			Sale sale = em.find(Sale.class, saleNum);
+			if (sale == null) {
+				throw new SaleNotExistException();
+			}
+			
+			if (sale.isPurchased()) {
+				throw new SaleAlreadyPurchasedException();
+			}
+			sale.setPurchased(true);
+			Purchase pur = new Purchase(buyer, sale, new Date());
+			em.persist(pur);
+			em.getTransaction().commit();
+			return pur;
+			
+		} catch (SaleAlreadyPurchasedException e) {
+			throw e;
+		} catch (SaleNotExistException e) {
+			throw e;
+		} catch (UserNotExistException e ) {
+			throw e;
+		} catch (Exception e) {
+			e.printStackTrace();
+		} finally {
+			if (em.getTransaction().isActive()) {
+				em.getTransaction().rollback();
+			}
+			em.close();
+		}
+		return null;
+	}
+	
+	public List<Purchase> getPurchases(String title) {
+		System.out.println(">> DataAccess: getPurchases=> from= "+title);
+		EntityManager em = JPAUtil.getEntityManager();
+		try {
+			TypedQuery<Purchase> query = em.createQuery("SELECT p FROM Purchase p WHERE p.title LIKE ?1",Purchase.class);   
+			query.setParameter(1, "%"+title+"%");
+		 	return query.getResultList();
+		} catch(Exception e) {
+			e.printStackTrace();
+			return new ArrayList<>();
 		} finally {
 			em.close();
 		}

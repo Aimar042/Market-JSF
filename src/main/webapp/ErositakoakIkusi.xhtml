@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core" xmlns:p="http://primefaces.org/ui" xmlns:ui="jakarta.faces.facelets">
+<f:view>
+	<h:head>
+		<title>Ikusi erositakoak</title>
+		<h:outputStylesheet library="css" name="style.css" />
+	</h:head>
+	<h:body>
+		<ui:include src="/WEB-INF/facelets/templates/Header.xhtml" />
+		
+		<h:form id="formularioa" styleClass="bilatu-form">
+			<h3>Erositako eskaintzak bilatu (Hutsik utzi eskaintza guztiak bilatzeko)</h3>
+			<div class="eremua">
+				<p:inputText id="bilatzailea" value="#{bilatu.tituloa}"/>
+				<p:commandButton id="bilatu-botoia" value="Bilatu" action="#{erositakoak.bilatu}" update="aurkitutakoa"/>
+				<p:commandButton id="atzera-botoia" value="Atzera joan" action="#{erositakoak.atzeraEgin()}"/>
+			</div>
+			
+			<div class="eremua">
+				<h:panelGroup id="aurkitutakoa" layout="block">
+					<p:dataTable id="taula" var="erosia" value="#{erositakoak.erosiak}" rendered="#{erositakoak.bilatua}" emptyMessage="Ez da erosketarik aurkitu">
+						<f:facet name="header"> 
+							<h:outputText value="Erositako eskaintzak (Lupa klikatu eskaintza ikusteko)" rendered="#{not empty erositakoak.erosiak}"/>
+						</f:facet>
+						
+						<p:column headerText="Tituloa" style="text-align: left;">
+							<h:outputText value="#{erosia.title}"/>
+						</p:column>
+						
+						<p:column headerText="Prezioa" style="text-align: center;">
+							<h:outputText value="#{erosia.price}">
+								<f:convertNumber pattern="0.##" />
+							</h:outputText>
+							<h:outputText value=" €" />
+						</p:column>
+						
+						<p:column headerText="Erositako eguna eguna" style="text-align: center;">
+							<h:outputText value="#{erosia.purchaseDate}">
+								<f:convertDateTime pattern="yyyy/MM/dd HH:mm" timeZone="Europe/Madrid" />
+							</h:outputText>
+						</p:column>
+						
+						<p:column style="width: 3rem; text-align: center;">
+							<p:commandButton id="ikusi-botoia" icon="pi pi-search" title="ikusi" action="#{erositakoak.bistaratuErosketa(erosia)}"/>
+						</p:column>
+						<f:facet name="footer"> 
+							<h:outputText value="Guztira #{erositakoak.erositakoKop} eskaintza erosi dituzu" rendered="#{not empty erositakoak.erosiak}"/> 
+						</f:facet>
+					</p:dataTable>
+				</h:panelGroup>
+			</div>
+		</h:form>
+	</h:body>
+</f:view>
+</html>
