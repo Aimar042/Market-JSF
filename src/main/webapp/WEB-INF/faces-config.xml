@@ -38,6 +38,17 @@ https://jakarta.ee/xml/ns/jakartaee/web-facesconfig_3_0.xsd"
 		</navigation-case>
 	</navigation-rule>
 	
+	<!-- Bilatu eskaintzak orritik atzera joateko -->
+	<navigation-rule>
+		<display-name>EskaintzaBistaratu.xhtml</display-name>
+		<from-view-id>/EskaintzaBistaratu.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>atzera</from-outcome>
+			<to-view-id>/BilatuEskaintzak.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+	</navigation-rule>
+	
 	<!-- Login orritik atzera joateko -->
 	<navigation-rule>
 		<display-name>Login.xhtml</display-name>
@@ -87,6 +98,28 @@ https://jakarta.ee/xml/ns/jakartaee/web-facesconfig_3_0.xsd"
 		<from-view-id>/Register.xhtml</from-view-id>
 		<navigation-case>
 			<from-outcome>register</from-outcome>
+			<to-view-id>/Main.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+	</navigation-rule>
+	
+	<!-- Erosketa bistaratu -->
+	<navigation-rule>
+		<display-name>ErositakoakIkusi.xhtml</display-name>
+		<from-view-id>/ErositakoakIkusi.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>bistaratuEros</from-outcome>
+			<to-view-id>/ErosketaBistaratu.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+	</navigation-rule>
+	
+	<!-- Erosketen ikusketetatik atzera joan -->
+	<navigation-rule>
+		<display-name>ErositakoakIkusi.xhtml</display-name>
+		<from-view-id>/ErositakoakIkusi.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>atzeraEros</from-outcome>
 			<to-view-id>/Main.xhtml</to-view-id>
 			<redirect/>
 		</navigation-case>

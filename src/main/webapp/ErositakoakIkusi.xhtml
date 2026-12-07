@@ -12,7 +12,8 @@
 		<h:form id="formularioa" styleClass="bilatu-form">
 			<h3>Erositako eskaintzak bilatu (Hutsik utzi eskaintza guztiak bilatzeko)</h3>
 			<div class="eremua">
-				<p:inputText id="bilatzailea" value="#{bilatu.tituloa}"/>
+				<p:inputText id="bilatzailea" value="#{erositakoak.title}">
+				</p:inputText>
 				<p:commandButton id="bilatu-botoia" value="Bilatu" action="#{erositakoak.bilatu}" update="aurkitutakoa"/>
 				<p:commandButton id="atzera-botoia" value="Atzera joan" action="#{erositakoak.atzeraEgin()}"/>
 			</div>
@@ -25,7 +26,7 @@
 						</f:facet>
 						
 						<p:column headerText="Tituloa" style="text-align: left;">
-							<h:outputText value="#{erosia.title}"/>
+							<h:outputText value="#{erosia.getSale().getTitle()}"/>
 						</p:column>
 						
 						<p:column headerText="Prezioa" style="text-align: center;">

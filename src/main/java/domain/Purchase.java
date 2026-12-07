@@ -23,7 +23,6 @@ public class Purchase implements Serializable {
 
 	@OneToOne
 	private Sale sale;
-	private String title = sale.getTitle();
 
 	public Purchase() {
 		super();

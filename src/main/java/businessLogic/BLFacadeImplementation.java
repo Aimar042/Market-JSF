@@ -109,8 +109,8 @@ public class BLFacadeImplementation implements BLFacade {
 		return pur;
 	}
 	
-	public List<Purchase> getPurchases(String title) {
-		List<Purchase> rides = dbManager.getPurchases(title);
+	public List<Purchase> getPurchases(String buyerEmail, String title) {
+		List<Purchase> rides = dbManager.getPurchases(buyerEmail, title);
 		return rides;
 	}
 

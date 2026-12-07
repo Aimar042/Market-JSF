@@ -7,10 +7,12 @@ import java.util.List;
 
 import businessLogic.BLFacade;
 import domain.Purchase;
+import jakarta.enterprise.context.SessionScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 @Named("erositakoak")
+@SessionScoped
 public class ErositakoakIkusi implements Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -26,13 +28,7 @@ public class ErositakoakIkusi implements Serializable {
 	private Purchase aukeratutakoErosketa;
 
 	public void bilatu() {
-		erosiak = new ArrayList<>();
-		List<Purchase> esk = facadeBL.getPurchases(title);
-		for (Purchase pur : esk) {
-			if (!pur.getSale().getSeller().getEmail().equals(loginbean.getEmail())) {
-				erosiak.add(pur);
-			}
-		}
+		erosiak = facadeBL.getPurchases(loginbean.getEmail(), title);
 
 		erositakoKop = erosiak.size();
 		setBilatua(true);
@@ -41,12 +37,13 @@ public class ErositakoakIkusi implements Serializable {
 	public String atzeraEgin() {
 		this.erosiak = new ArrayList<Purchase>();
 		this.setBilatua(false);
-		return "atzera";
+		this.title = "";
+		return "atzeraEros";
 	}
 
 	public String bistaratuErosketa(Purchase erosia) {
 		this.aukeratutakoErosketa = erosia;
-		return "bistaratu";
+		return "bistaratuEros";
 	}
 
 	public Date getPurchaseDate() {
@@ -95,5 +92,13 @@ public class ErositakoakIkusi implements Serializable {
 
 	public void setBilatua(boolean bilatua) {
 		this.bilatua = bilatua;
+	}
+
+	public List<Purchase> getErosiak() {
+		return erosiak;
+	}
+
+	public void setErosiak(List<Purchase> erosiak) {
+		this.erosiak = erosiak;
 	}
 }

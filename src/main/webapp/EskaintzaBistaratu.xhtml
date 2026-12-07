@@ -33,7 +33,11 @@
 				</div>
 				
 				<div class="eremua botoiak">
-					<p:button id="atzera-botoia" value="Atzera joan" outcome="BilatuEskaintzak"/>
+					<p:commandButton id="atzera-botoia" value="Atzera joan" action="#{bilatu.bistaratutikAtzera()}"/>
+					<p:outputPanel id="erosketaGune">
+						<p:commandButton id="erosi-botoia" rendered="#{not bilatu.erosia}" value="Erosi" action="#{bilatu.erosiEskaintza()}" update="mezuak erosketaGune"/>
+					</p:outputPanel>
+					
 				</div>
 			</div>
 			

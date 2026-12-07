@@ -11,7 +11,12 @@ import javax.imageio.ImageIO;
 
 import businessLogic.BLFacade;
 import domain.Sale;
+import exceptions.SaleAlreadyPurchasedException;
+import exceptions.SaleNotExistException;
+import exceptions.UserNotExistException;
 import jakarta.enterprise.context.SessionScoped;
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
@@ -26,6 +31,7 @@ public class BilatuEskaintzakBean implements Serializable {
 	private int eskaintzaKop;
 	private String tituloa;
 	private boolean bilatua = false;
+	private boolean erosia = false;
 	private Sale aukeratutakoEskaintza;
 	private String file64;
 	private Integer azkenEskaintzaId;
@@ -48,6 +54,13 @@ public class BilatuEskaintzakBean implements Serializable {
 	public String atzeraEgin() {
 		this.eskaintzak = new ArrayList<>();
 		this.bilatua = false;
+		this.tituloa = "";
+		return "atzera";
+	}
+	
+	public String bistaratutikAtzera() {
+		this.bilatu();
+		this.erosia = false;
 		return "atzera";
 	}
 	
@@ -67,7 +80,26 @@ public class BilatuEskaintzakBean implements Serializable {
 	
 	public String bistaratuEskaintza(Sale eskaintza) {
 		this.aukeratutakoEskaintza = eskaintza;
+		this.erosia = eskaintza.isPurchased();
 		return "bistaratu";
+	}
+	
+	public void erosiEskaintza() {
+		try {
+			facadeBL.buySale(loginbean.getEmail(), aukeratutakoEskaintza.getSaleNumber());
+			FacesContext.getCurrentInstance().addMessage(null,
+					new FacesMessage("Eskaintza ongi erosia izan da!", null));
+			erosia = true;
+		} catch (SaleNotExistException e) {
+			FacesContext.getCurrentInstance().addMessage(null,
+					new FacesMessage(FacesMessage.SEVERITY_ERROR, "Barkatu, baina eskaintza ez da existitzen", null));
+		} catch (UserNotExistException e)  {
+			FacesContext.getCurrentInstance().addMessage(null,
+					new FacesMessage(FacesMessage.SEVERITY_ERROR, "Ez duzu sesiorik hasi", null));
+		} catch (SaleAlreadyPurchasedException e) {
+			FacesContext.getCurrentInstance().addMessage(null,
+					new FacesMessage(FacesMessage.SEVERITY_ERROR, "Norbaitek eskaintza hau jada erosi du", null));
+		}
 	}
 	
 	public String getFile64() {
@@ -124,5 +156,13 @@ public class BilatuEskaintzakBean implements Serializable {
 
 	public void setAukeratutakoEskaintza(Sale aukeratutakoEskaintza) {
 		this.aukeratutakoEskaintza = aukeratutakoEskaintza;
+	}
+	
+	public boolean isErosia() {
+		return this.erosia;
+	}
+	
+	public void setErosia(boolean erosia) {
+		this.erosia = erosia;
 	}
 }

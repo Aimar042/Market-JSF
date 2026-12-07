@@ -72,6 +72,6 @@ public interface BLFacade {
 
 	public Purchase buySale(String email, Integer saleNum) throws SaleNotExistException, UserNotExistException, SaleAlreadyPurchasedException;
 	
-	public List<Purchase> getPurchases(String title);
+	public List<Purchase> getPurchases(String buyerEmail, String title);
 
 }
