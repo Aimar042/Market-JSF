@@ -124,4 +124,15 @@ https://jakarta.ee/xml/ns/jakartaee/web-facesconfig_3_0.xsd"
 			<redirect/>
 		</navigation-case>
 	</navigation-rule>
+	
+	<!-- Bilatu erosketak orritik atzera joateko -->
+	<navigation-rule>
+		<display-name>ErosketaBistaratu.xhtml</display-name>
+		<from-view-id>/ErosketaBistaratu.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>atzera</from-outcome>
+			<to-view-id>/ErositakoakIkusi.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+	</navigation-rule>
 </faces-config>

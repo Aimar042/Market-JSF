@@ -49,13 +49,14 @@ public class SortuEskaintzaBean implements Serializable{
 			
 		case "EGOKIA":
 			status = 2;
+			break;
 		
 		case "TXARRA":
 			status = 3;
 		}
 		
 		try {
-			facadeBL.createSale(tituloa, deskripzioa, status, prezioa, data, loginbean.getEmail(), targetFile);
+			facadeBL.createSale(tituloa, deskripzioa, status, prezioa, data, loginbean.getSeller().getEmail(), targetFile);
 			FacesContext context = FacesContext.getCurrentInstance();
 			context.getExternalContext().getFlash().setKeepMessages(true);
 			context.addMessage(null, new FacesMessage("Eskaintza ondo sortu da!"));	

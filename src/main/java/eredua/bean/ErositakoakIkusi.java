@@ -1,9 +1,14 @@
 package eredua.bean;
 
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.Date;
 import java.util.List;
+
+import javax.imageio.ImageIO;
 
 import businessLogic.BLFacade;
 import domain.Purchase;
@@ -26,9 +31,11 @@ public class ErositakoakIkusi implements Serializable {
 	@Inject
 	private LoginBean loginbean;
 	private Purchase aukeratutakoErosketa;
+	private String file64;
+	private Integer azkenEskaintzaId;
 
 	public void bilatu() {
-		erosiak = facadeBL.getPurchases(loginbean.getEmail(), title);
+		erosiak = facadeBL.getPurchases(loginbean.getSeller().getEmail(), title);
 
 		erositakoKop = erosiak.size();
 		setBilatua(true);
@@ -39,6 +46,45 @@ public class ErositakoakIkusi implements Serializable {
 		this.setBilatua(false);
 		this.title = "";
 		return "atzeraEros";
+	}
+	
+	public String bistaratutikAtzera() {
+		this.bilatu();
+		return "atzera";
+	}
+	
+	public String egoeraToString() {
+		if(aukeratutakoErosketa.getSale().getStatus() == 0) {
+			return "Berria";
+		} else if(aukeratutakoErosketa.getSale().getStatus() == 1) {
+			return "Oso ona";
+		} else if(aukeratutakoErosketa.getSale().getStatus() == 2) {
+			return "Egokia";
+		} else {
+			return "Txarra";
+		}
+	}
+	
+	public String getFile64() {
+		if (aukeratutakoErosketa == null || aukeratutakoErosketa.getSale().getFile() == null) {
+			return null;
+		}
+		try {
+			if (!aukeratutakoErosketa.getSale().getSaleNumber().equals(azkenEskaintzaId)) {
+				azkenEskaintzaId = aukeratutakoErosketa.getSale().getSaleNumber();
+				file64 = null;
+			}
+			BufferedImage img = (BufferedImage) facadeBL.downloadImage(aukeratutakoErosketa.getSale().getFile());
+			if(img == null) {
+				return null;
+			}
+			ByteArrayOutputStream baos = new ByteArrayOutputStream();
+			ImageIO.write(img, "png", baos);
+			return "data:image/png;base64," + Base64.getEncoder().encodeToString(baos.toByteArray());
+		} catch (Exception e) {
+			e.printStackTrace();
+			return null;
+		}
 	}
 
 	public String bistaratuErosketa(Purchase erosia) {

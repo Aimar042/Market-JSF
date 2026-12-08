@@ -30,7 +30,7 @@
 						</p:column>
 						
 						<p:column headerText="Prezioa" style="text-align: center;">
-							<h:outputText value="#{erosia.price}">
+							<h:outputText value="#{erosia.getSale().getPrice()}">
 								<f:convertNumber pattern="0.##" />
 							</h:outputText>
 							<h:outputText value=" €" />

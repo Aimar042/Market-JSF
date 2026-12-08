@@ -117,8 +117,15 @@ public class HibernateDataAccess {
 		System.out.println(">> DataAccess: getProducts=> from= " + desc);
 		EntityManager em = JPAUtil.getEntityManager();
 		try {
-			TypedQuery<Sale> query = em.createQuery("SELECT s FROM Sale s WHERE s.title LIKE ?1", Sale.class);
-			query.setParameter(1, "%" + desc + "%");
+			String parametroa;
+			if (desc == null || desc.isBlank()) {
+				parametroa = "%";
+			} else {
+				parametroa = "%" + desc.trim() + "%";
+			}
+			
+			TypedQuery<Sale> query = em.createQuery("SELECT s FROM Sale s WHERE s.title LIKE :parametroa", Sale.class);
+			query.setParameter("parametroa", parametroa);
 			return query.getResultList();
 		} catch (Exception e) {
 			e.printStackTrace();

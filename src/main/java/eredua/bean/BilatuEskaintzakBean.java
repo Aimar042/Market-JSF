@@ -11,6 +11,7 @@ import javax.imageio.ImageIO;
 
 import businessLogic.BLFacade;
 import domain.Sale;
+import domain.Seller;
 import exceptions.SaleAlreadyPurchasedException;
 import exceptions.SaleNotExistException;
 import exceptions.UserNotExistException;
@@ -68,7 +69,7 @@ public class BilatuEskaintzakBean implements Serializable {
 		eskaintzak = new ArrayList<>();
 		List<Sale> esk = facadeBL.getSales(tituloa);
 		for (Sale sale : esk) {
-			if(!sale.getSeller().getEmail().equals(loginbean.getEmail()) && !sale.isPurchased()) {
+			if(!sale.getSeller().getEmail().equals(loginbean.getSeller().getEmail()) && !sale.isPurchased()) {
 				eskaintzak.add(sale);
 			}
 		}
@@ -86,7 +87,7 @@ public class BilatuEskaintzakBean implements Serializable {
 	
 	public void erosiEskaintza() {
 		try {
-			facadeBL.buySale(loginbean.getEmail(), aukeratutakoEskaintza.getSaleNumber());
+			facadeBL.buySale(loginbean.getSeller().getEmail(), aukeratutakoEskaintza.getSaleNumber());
 			FacesContext.getCurrentInstance().addMessage(null,
 					new FacesMessage("Eskaintza ongi erosia izan da!", null));
 			erosia = true;
