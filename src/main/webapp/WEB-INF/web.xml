@@ -20,6 +20,10 @@
 		<servlet-name>Faces Servlet</servlet-name>
 		<url-pattern>*.xhtml</url-pattern>
 	</servlet-mapping>
+	<session-config>
+		<!-- Mantener la sesión de usuario durante 2 horas de inactividad. -->
+		<session-timeout>120</session-timeout>
+	</session-config>
 	<context-param>
 		<param-name>javax.faces.DEFAULT_SUFFIX</param-name>
 		<param-value>.xhtml</param-value>
