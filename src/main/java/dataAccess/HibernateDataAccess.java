@@ -14,7 +14,9 @@ import configuration.UtilDate;
 import domain.Purchase;
 import domain.Sale;
 import domain.Seller;
+import exceptions.FavoriteAlreadyExistException;
 import exceptions.FileNotUploadedException;
+import exceptions.NotInFavoritesException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
 import exceptions.SaleAlreadyPurchasedException;
@@ -282,6 +284,78 @@ public class HibernateDataAccess {
 			query.setParameter("buyerEmail", buyerEmail);
 			query.setParameter("title", text);
 			return query.getResultList();
+		} finally {
+			em.close();
+		}
+	}
+	
+	public void addFavorite(String email, Integer saleNumber) throws UserNotExistException, SaleNotExistException, FavoriteAlreadyExistException {
+		System.out.println(">> DataAccess: addFavorite=> from= " + email + " saleNumber= " + saleNumber);
+		EntityManager em = JPAUtil.getEntityManager();
+		
+		try {
+			em.getTransaction().begin();
+			Seller seller = em.find(Seller.class, email);
+			if (seller == null) {
+				throw new UserNotExistException();
+			}
+			
+			Sale favorite = em.find(Sale.class, saleNumber);
+			if (favorite == null) {
+				throw new SaleNotExistException();
+			}
+			
+			if (!seller.addFavorite(favorite)) {
+				throw new FavoriteAlreadyExistException();
+			}
+			em.getTransaction().commit();
+		} finally {
+			if (em.getTransaction().isActive()) {
+				em.getTransaction().rollback();
+			}
+			em.close();
+		}
+	}
+	
+	public void removeFavorite(String email, Integer saleNumber) throws SaleNotExistException, UserNotExistException, NotInFavoritesException {
+		System.out.println(">> DataAccess: removeFavorite=> from= " + email + " saleNumber= " + saleNumber);
+		EntityManager em = JPAUtil.getEntityManager();
+		
+		try {
+			em.getTransaction().begin();
+			Seller seller = em.find(Seller.class, email);
+			if (seller == null) {
+				throw new UserNotExistException();
+			}
+			
+			Sale favorite = em.find(Sale.class, saleNumber);
+			if (favorite == null) {
+				throw new SaleNotExistException();
+			}
+			
+			if (!seller.removeFavorite(favorite)) {
+				throw new NotInFavoritesException();
+			}
+			em.getTransaction().commit();
+		} finally {
+			if (em.getTransaction().isActive()) {
+				em.getTransaction().rollback();
+			}
+			em.close();
+		}
+	}
+	
+	public List<Sale> getFavorites(String email) throws UserNotExistException {
+		System.out.println(">> DataAccess: getFavorites=> from= " + email);
+		EntityManager em = JPAUtil.getEntityManager();
+		
+		try {
+			Seller seller = em.find(Seller.class, email);
+			if (seller == null) {
+				throw new UserNotExistException();
+			}
+			
+			return new ArrayList<Sale>(seller.getFavorites());
 		} finally {
 			em.close();
 		}

@@ -7,8 +7,10 @@ import java.util.List;
 import domain.Purchase;
 import domain.Sale;
 import domain.Seller;
+import exceptions.FavoriteAlreadyExistException;
 import exceptions.FileNotUploadedException;
 import exceptions.MustBeLaterThanTodayException;
+import exceptions.NotInFavoritesException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
 import exceptions.SaleAlreadyPurchasedException;
@@ -73,5 +75,11 @@ public interface BLFacade {
 	public Purchase buySale(String email, Integer saleNum) throws SaleNotExistException, UserNotExistException, SaleAlreadyPurchasedException;
 	
 	public List<Purchase> getPurchases(String buyerEmail, String title);
+	
+	public void addFavorite(String email, Integer saleNumber) throws UserNotExistException, SaleNotExistException, FavoriteAlreadyExistException;
+	
+	public void removeFavorite(String email, Integer saleNumber) throws SaleNotExistException, UserNotExistException, NotInFavoritesException;
+	
+	public List<Sale> getFavorites(String email) throws UserNotExistException;
 
 }

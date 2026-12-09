@@ -8,8 +8,10 @@ import dataAccess.HibernateDataAccess;
 import domain.Purchase;
 import domain.Sale;
 import domain.Seller;
+import exceptions.FavoriteAlreadyExistException;
 import exceptions.FileNotUploadedException;
 import exceptions.MustBeLaterThanTodayException;
+import exceptions.NotInFavoritesException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
 import exceptions.SaleAlreadyPurchasedException;
@@ -112,6 +114,19 @@ public class BLFacadeImplementation implements BLFacade {
 	public List<Purchase> getPurchases(String buyerEmail, String title) {
 		List<Purchase> rides = dbManager.getPurchases(buyerEmail, title);
 		return rides;
+	}
+	
+	public void addFavorite(String email, Integer saleNumber) throws UserNotExistException, SaleNotExistException, FavoriteAlreadyExistException {
+		dbManager.addFavorite(email, saleNumber);
+	}
+	
+	public void removeFavorite(String email, Integer saleNumber) throws SaleNotExistException, UserNotExistException, NotInFavoritesException {
+		dbManager.removeFavorite(email, saleNumber);
+	}
+	
+	public List<Sale> getFavorites(String email) throws UserNotExistException {
+		List<Sale> favorites = dbManager.getFavorites(email);
+		return favorites;
 	}
 
 }
