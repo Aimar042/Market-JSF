@@ -12,6 +12,7 @@ import javax.imageio.ImageIO;
 import businessLogic.BLFacade;
 import domain.Sale;
 import domain.Seller;
+import exceptions.FavoriteAlreadyExistException;
 import exceptions.SaleAlreadyPurchasedException;
 import exceptions.SaleNotExistException;
 import exceptions.UserNotExistException;
@@ -100,6 +101,36 @@ public class BilatuEskaintzakBean implements Serializable {
 		} catch (SaleAlreadyPurchasedException e) {
 			FacesContext.getCurrentInstance().addMessage(null,
 					new FacesMessage(FacesMessage.SEVERITY_ERROR, "Norbaitek eskaintza hau jada erosi du", null));
+		}
+	}
+	
+	public void gustokoetaraGehitu() {
+		try {
+			facadeBL.addFavorite(loginbean.getSeller().getEmail(), aukeratutakoEskaintza.getSaleNumber());
+			FacesContext.getCurrentInstance().addMessage(null,
+					new FacesMessage(FacesMessage.SEVERITY_INFO, "Eskaintza ongi gehitu da gustokoen zerrendara", null));
+		} catch (UserNotExistException e) {
+			FacesContext.getCurrentInstance().addMessage(null,
+					new FacesMessage(FacesMessage.SEVERITY_ERROR, "Ez duzu sesiorik hasi", null));
+		} catch (SaleNotExistException e) {
+			FacesContext.getCurrentInstance().addMessage(null,
+					new FacesMessage(FacesMessage.SEVERITY_ERROR, "Barkatu, baina eskaintza ez da existitzen", null));
+		} catch (FavoriteAlreadyExistException e) {
+			FacesContext.getCurrentInstance().addMessage(null,
+					new FacesMessage(FacesMessage.SEVERITY_ERROR, "Eskaintza jada zure gustokoen zerrendan dago", null));
+		} catch (SaleAlreadyPurchasedException e ){
+			FacesContext.getCurrentInstance().addMessage(null,
+					new FacesMessage(FacesMessage.SEVERITY_ERROR, "Eskaintza jada beste norbaitek erosi du", null));
+		}
+	}
+	
+	public boolean isInFavorites() {
+		try {
+			return facadeBL.isInFavorites(loginbean.getSeller().getEmail(), aukeratutakoEskaintza.getSaleNumber());
+		} catch (UserNotExistException e) {
+			FacesContext.getCurrentInstance().addMessage(null,
+					new FacesMessage(FacesMessage.SEVERITY_ERROR, "Ez duzu sesiorik hasi", null));
+			return false;
 		}
 	}
 	

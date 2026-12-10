@@ -35,9 +35,11 @@
 				<div class="eremua botoiak">
 					<p:commandButton id="atzera-botoia" value="Atzera joan" action="#{bilatu.bistaratutikAtzera()}"/>
 					<p:outputPanel id="erosketaGune">
-						<p:commandButton id="erosi-botoia" rendered="#{not bilatu.erosia}" value="Erosi" action="#{bilatu.erosiEskaintza()}" update="mezuak erosketaGune"/>
+						<p:commandButton id="erosi-botoia" disabled="#{bilatu.erosia}" value="Erosi" action="#{bilatu.erosiEskaintza()}" update="mezuak erosketaGune"/>
 					</p:outputPanel>
-					
+					<p:outputPanel id="gustokoak">
+						<p:commandButton id="gustoko-botoia" value="Gustokoetan gorde" action="#{bilatu.gustokoetaraGehitu()}" update="mezuak gustokoak" disabled="#{bilatu.isInFavorites() or bilatu.erosia}"/>
+					</p:outputPanel>	
 				</div>
 			</div>
 			

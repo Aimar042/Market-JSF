@@ -116,7 +116,7 @@ public class BLFacadeImplementation implements BLFacade {
 		return rides;
 	}
 	
-	public void addFavorite(String email, Integer saleNumber) throws UserNotExistException, SaleNotExistException, FavoriteAlreadyExistException {
+	public void addFavorite(String email, Integer saleNumber) throws UserNotExistException, SaleNotExistException, FavoriteAlreadyExistException, SaleAlreadyPurchasedException {
 		dbManager.addFavorite(email, saleNumber);
 	}
 	
@@ -129,4 +129,13 @@ public class BLFacadeImplementation implements BLFacade {
 		return favorites;
 	}
 
+	public boolean isInFavorites(String email, Integer saleNumber) throws UserNotExistException {
+		List<Sale> favorites = dbManager.getFavorites(email);
+		for (Sale exist : favorites ) {
+			if (exist.getSaleNumber().equals(saleNumber)) {
+				return true;
+			}
+		}
+		return false;		
+	}
 }

@@ -125,7 +125,7 @@ public class HibernateDataAccess {
 			} else {
 				parametroa = "%" + desc.trim() + "%";
 			}
-			
+
 			TypedQuery<Sale> query = em.createQuery("SELECT s FROM Sale s WHERE s.title LIKE :parametroa", Sale.class);
 			query.setParameter("parametroa", parametroa);
 			return query.getResultList();
@@ -244,6 +244,15 @@ public class HibernateDataAccess {
 			if (sale.isPurchased()) {
 				throw new SaleAlreadyPurchasedException();
 			}
+
+			List<Seller> SellerWithFavorites = em.createQuery(
+					"SELECT DISTINCT s FROM Seller s JOIN s.favorites f " + "WHERE f.saleNumber = :saleNumber",
+					Seller.class).setParameter("saleNumber", saleNum).getResultList();
+
+			for (Seller seller : SellerWithFavorites) {
+				seller.removeFavorite(sale);
+			}
+			
 			sale.setPurchased(true);
 			Purchase pur = new Purchase(buyer, sale, new Date());
 			em.persist(pur);
@@ -288,23 +297,28 @@ public class HibernateDataAccess {
 			em.close();
 		}
 	}
-	
-	public void addFavorite(String email, Integer saleNumber) throws UserNotExistException, SaleNotExistException, FavoriteAlreadyExistException {
+
+	public void addFavorite(String email, Integer saleNumber)
+			throws UserNotExistException, SaleNotExistException, FavoriteAlreadyExistException, SaleAlreadyPurchasedException {
 		System.out.println(">> DataAccess: addFavorite=> from= " + email + " saleNumber= " + saleNumber);
 		EntityManager em = JPAUtil.getEntityManager();
-		
+
 		try {
 			em.getTransaction().begin();
 			Seller seller = em.find(Seller.class, email);
 			if (seller == null) {
 				throw new UserNotExistException();
 			}
-			
+
 			Sale favorite = em.find(Sale.class, saleNumber);
 			if (favorite == null) {
 				throw new SaleNotExistException();
 			}
 			
+			if (favorite.isPurchased()) {
+			    throw new SaleAlreadyPurchasedException();
+			}
+
 			if (!seller.addFavorite(favorite)) {
 				throw new FavoriteAlreadyExistException();
 			}
@@ -316,23 +330,24 @@ public class HibernateDataAccess {
 			em.close();
 		}
 	}
-	
-	public void removeFavorite(String email, Integer saleNumber) throws SaleNotExistException, UserNotExistException, NotInFavoritesException {
+
+	public void removeFavorite(String email, Integer saleNumber)
+			throws SaleNotExistException, UserNotExistException, NotInFavoritesException {
 		System.out.println(">> DataAccess: removeFavorite=> from= " + email + " saleNumber= " + saleNumber);
 		EntityManager em = JPAUtil.getEntityManager();
-		
+
 		try {
 			em.getTransaction().begin();
 			Seller seller = em.find(Seller.class, email);
 			if (seller == null) {
 				throw new UserNotExistException();
 			}
-			
+
 			Sale favorite = em.find(Sale.class, saleNumber);
 			if (favorite == null) {
 				throw new SaleNotExistException();
 			}
-			
+
 			if (!seller.removeFavorite(favorite)) {
 				throw new NotInFavoritesException();
 			}
@@ -344,17 +359,17 @@ public class HibernateDataAccess {
 			em.close();
 		}
 	}
-	
+
 	public List<Sale> getFavorites(String email) throws UserNotExistException {
 		System.out.println(">> DataAccess: getFavorites=> from= " + email);
 		EntityManager em = JPAUtil.getEntityManager();
-		
+
 		try {
 			Seller seller = em.find(Seller.class, email);
 			if (seller == null) {
 				throw new UserNotExistException();
 			}
-			
+
 			return new ArrayList<Sale>(seller.getFavorites());
 		} finally {
 			em.close();

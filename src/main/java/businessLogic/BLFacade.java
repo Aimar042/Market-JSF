@@ -76,10 +76,11 @@ public interface BLFacade {
 	
 	public List<Purchase> getPurchases(String buyerEmail, String title);
 	
-	public void addFavorite(String email, Integer saleNumber) throws UserNotExistException, SaleNotExistException, FavoriteAlreadyExistException;
+	public void addFavorite(String email, Integer saleNumber) throws UserNotExistException, SaleNotExistException, FavoriteAlreadyExistException, SaleAlreadyPurchasedException;
 	
 	public void removeFavorite(String email, Integer saleNumber) throws SaleNotExistException, UserNotExistException, NotInFavoritesException;
 	
 	public List<Sale> getFavorites(String email) throws UserNotExistException;
-
+	
+	public boolean isInFavorites(String email, Integer saleNumber) throws UserNotExistException ;
 }
