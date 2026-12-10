@@ -1,0 +1,766 @@
+/* MarketJSF — warm, simple marketplace interface */
+:root {
+	color-scheme: light;
+	--page: #f3f5f1;
+	--surface: #ffffff;
+	--surface-soft: #f8faf7;
+	--ink: #1d302d;
+	--muted: #667873;
+	--line: #dce5df;
+	--brand: #126b5c;
+	--brand-dark: #0c5147;
+	--brand-soft: #e7f3ef;
+	--accent: #e8ad52;
+	--danger: #b84d45;
+	--shadow: 0 18px 48px rgba(27, 55, 47, 0.09);
+	--shadow-small: 0 5px 18px rgba(27, 55, 47, 0.07);
+	--radius: 18px;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	min-width: 320px;
+	background: var(--page);
+}
+
+body {
+	min-height: 100vh;
+	margin: 0;
+	padding: 0 0 3rem;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	color: var(--ink);
+	background:
+		radial-gradient(ellipse at 12% 18%, rgba(211, 231, 220, 0.55), transparent 34rem),
+		radial-gradient(ellipse at 92% 78%, rgba(244, 224, 188, 0.32), transparent 30rem),
+		var(--page);
+	font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	font-size: 15px;
+	line-height: 1.55;
+}
+
+h1,
+h2,
+h3,
+p {
+	margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+	color: var(--ink);
+	letter-spacing: -0.035em;
+}
+
+h1 {
+	font-size: clamp(2rem, 5vw, 3.25rem);
+	line-height: 1.08;
+}
+
+h2 {
+	font-size: clamp(1.65rem, 4vw, 2.2rem);
+}
+
+h3 {
+	margin-bottom: 0.4rem;
+	font-size: clamp(1.1rem, 2vw, 1.35rem);
+}
+
+/* Logged-in top bar */
+.app-header {
+	position: sticky;
+	top: 0;
+	z-index: 1000;
+	width: 100%;
+	margin-bottom: clamp(1.5rem, 4vw, 3rem);
+	padding: 0.85rem clamp(1rem, 5vw, 4rem);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+	background: linear-gradient(110deg, #123f38, #126b5c 62%, #1c7767);
+	box-shadow: 0 8px 24px rgba(18, 63, 56, 0.16);
+}
+
+.header-form {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	width: min(1200px, 100%);
+	margin: 0 auto;
+}
+
+.market-brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.65rem;
+	margin-right: auto;
+	color: #fff !important;
+	font-size: 1.15rem;
+	font-weight: 800;
+	letter-spacing: -0.04em;
+	text-decoration: none;
+}
+
+.brand-mark {
+	display: grid;
+	width: 2rem;
+	height: 2rem;
+	place-items: center;
+	border-radius: 9px;
+	background: var(--accent);
+	color: #173c34;
+	font-size: 1rem;
+}
+
+.brand-dot {
+	color: var(--accent);
+}
+
+.erabiltzaile-izena {
+	color: rgba(255, 255, 255, 0.82);
+	font-size: 0.95rem;
+}
+
+.erabiltzaile-izena strong {
+	margin-left: 0.2rem;
+	color: #fff;
+	font-size: 1rem;
+}
+
+/* Reusable form and panel layout */
+.hasiera-form,
+.reglog-form,
+.login-form,
+.register-form,
+.sortu-formularioa,
+.bilatu-form,
+.ikusi-form {
+	width: min(1120px, calc(100% - 2rem));
+	margin: 0 auto;
+}
+
+.hasiera-form,
+.reglog-form,
+.login-form,
+.register-form,
+.sortu-formularioa,
+.bilatu-form,
+.ikusi-form {
+	border: 1px solid rgba(220, 229, 223, 0.9);
+	border-radius: var(--radius);
+	background: rgba(255, 255, 255, 0.92);
+	box-shadow: var(--shadow);
+}
+
+.hasiera-form,
+.reglog-form {
+	position: relative;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-height: 330px;
+	padding: clamp(2rem, 6vw, 4.5rem);
+	text-align: center;
+}
+
+.hasiera-form::before,
+.reglog-form::before {
+	position: absolute;
+	top: -6rem;
+	right: -4rem;
+	width: 17rem;
+	height: 17rem;
+	border: 1px solid rgba(18, 107, 92, 0.09);
+	border-radius: 50%;
+	box-shadow: 0 0 0 2.5rem rgba(18, 107, 92, 0.025), 0 0 0 5rem rgba(18, 107, 92, 0.02);
+	content: "";
+	pointer-events: none;
+}
+
+.hasiera-form h1,
+.reglog-form h1 {
+	max-width: 740px;
+	margin-bottom: 0.8rem;
+}
+
+.hasiera-form h3,
+.reglog-form h3 {
+	margin-bottom: 0.5rem;
+	color: var(--muted);
+	font-weight: 500;
+}
+
+.hasiera-form .botoiak,
+.reglog-form .botoiak {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.85rem;
+	width: 100%;
+	margin-top: 1.6rem;
+}
+
+.reglog-form {
+	width: min(760px, calc(100% - 2rem));
+	min-height: 280px;
+	margin-top: clamp(2rem, 12vh, 7rem);
+}
+
+.login-form,
+.register-form {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	width: min(560px, calc(100% - 2rem));
+	min-height: min(650px, calc(100vh - 3rem));
+	margin: 1.5rem auto;
+	padding: clamp(1.5rem, 5vw, 3.25rem);
+}
+
+.login-form h2,
+.register-form h2 {
+	margin-bottom: 2rem;
+	text-align: center;
+}
+
+.login-form .datuak,
+.register-form .datuak {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 1.1rem;
+	width: 100%;
+}
+
+.login-form .eremua,
+.register-form .eremua {
+	display: grid;
+	grid-template-columns: minmax(120px, 165px) minmax(0, 1fr);
+	align-items: center;
+	gap: 0.6rem 1rem;
+	width: 100%;
+}
+
+.login-form .eremua label,
+.register-form .eremua label {
+	text-align: right;
+}
+
+.login-form .datuak > .ui-button,
+.register-form .datuak > .ui-button,
+.login-form .datuak > button,
+.register-form .datuak > button {
+	justify-self: center;
+	min-width: 210px;
+	margin-top: 0.2rem;
+}
+
+.register-form .datuak > #passMezua {
+	min-height: 1.4rem;
+	margin-top: -0.45rem;
+	text-align: center;
+}
+
+/* Search and results tables */
+.bilatu-form {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 1.35rem;
+	padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.bilatu-form > h3 {
+	margin-bottom: 0;
+}
+
+.bilatu-form > .eremua:first-of-type {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.65rem;
+}
+
+.bilatu-form > .eremua:first-of-type .ui-inputfield {
+	flex: 1 1 250px;
+}
+
+.bilatu-form > .eremua:last-of-type {
+	display: block;
+	width: 100%;
+}
+
+.bilatu-form #aurkitutakoa {
+	width: 100%;
+}
+
+.ui-datatable {
+	overflow: hidden;
+	width: 100%;
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	background: var(--surface);
+	box-shadow: var(--shadow-small);
+}
+
+.ui-datatable .ui-datatable-tablewrapper {
+	border-radius: inherit;
+}
+
+.ui-datatable table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.ui-datatable thead th {
+	padding: 0.95rem 1rem;
+	border: 0;
+	border-bottom: 1px solid var(--line);
+	background: #f1f6f2;
+	color: #49615a;
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.065em;
+	text-align: left;
+	text-transform: uppercase;
+}
+
+.ui-datatable tbody td {
+	padding: 0.9rem 1rem;
+	border: 0;
+	border-bottom: 1px solid #edf1ed;
+	color: var(--ink);
+}
+
+.ui-datatable tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+.ui-datatable tbody tr {
+	transition: background-color 140ms ease;
+}
+
+.ui-datatable tbody tr:hover {
+	background: #f6faf7;
+}
+
+.ui-datatable .ui-datatable-header,
+.ui-datatable .ui-datatable-footer {
+	padding: 0.9rem 1rem;
+	border: 0;
+	background: var(--surface-soft);
+	color: var(--muted);
+	font-weight: 600;
+}
+
+.ui-datatable .ui-datatable-empty-message td {
+	padding: 2rem 1rem;
+	color: var(--muted);
+	text-align: center;
+}
+
+/* Offer creation and detail pages */
+.sortu-formularioa,
+.ikusi-form {
+	display: grid;
+	grid-template-columns: minmax(0, 1.1fr) minmax(270px, 0.9fr);
+	align-items: start;
+	gap: clamp(1.5rem, 4vw, 3.25rem);
+	padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.sortu-formularioa .eremuak-ezker,
+.sortu-formularioa .eremuak-eskuin,
+.ikusi-form .eremuak-ezker,
+.ikusi-form .eremuak-eskuin {
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+	min-width: 0;
+}
+
+.sortu-formularioa h1 {
+	margin-bottom: 0.4rem;
+}
+
+.eremua {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	min-width: 0;
+}
+
+.eremua > label,
+.ui-outputlabel {
+	color: #455b54;
+	font-size: 0.9rem;
+	font-weight: 650;
+}
+
+.sortu-formularioa .eremua > label,
+.ikusi-form .eremua > label {
+	flex: 0 0 118px;
+}
+
+.ikusi-form .eremua > label {
+	flex-basis: 155px;
+	white-space: nowrap;
+}
+
+.eremua-bertikala {
+	flex-direction: column;
+	align-items: stretch;
+	gap: 0.6rem;
+}
+
+.sortu-formularioa .eremua-bertikala > label {
+	flex-basis: auto;
+}
+
+.sortu-formularioa .botoiak,
+.ikusi-form .botoiak {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.7rem;
+	margin-top: 0.6rem;
+}
+
+.sortu-formularioa .botoiak > *,
+.ikusi-form .botoiak > * {
+	margin: 0;
+}
+
+.sortu-formularioa .eremuak-eskuin > .eremua:last-child,
+.irudia {
+	justify-content: center;
+	min-height: 220px;
+	padding: 1rem;
+	border: 1px dashed #cbd9d0;
+	border-radius: 15px;
+	background: var(--surface-soft);
+	color: var(--muted);
+	text-align: center;
+}
+
+.sortu-formularioa .eremuak-eskuin > .eremua:last-child img,
+.irudia img {
+	width: min(100%, 450px);
+	max-height: 360px;
+	object-fit: contain;
+	border-radius: 12px;
+}
+
+.irudia-kargatuta img {
+	display: block;
+	border: 1px solid var(--line);
+	background: #fff;
+}
+
+.ikusi-form .eremua {
+	align-items: flex-start;
+}
+
+.ikusi-form .eremua > label {
+	padding-top: 0.65rem;
+}
+
+.ikusi-form .eremuak-eskuin > .eremua {
+	align-items: center;
+}
+
+.ikusi-form .eremuak-eskuin > .eremua > label {
+	padding-top: 0;
+}
+
+.ikusi-form .eremua > .ui-inputfield,
+.ikusi-form .eremua > textarea {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.readonly {
+	width: 100%;
+	min-height: 2.75rem;
+	border-color: var(--line) !important;
+	border-radius: 10px !important;
+	background: #f6f8f6 !important;
+	color: var(--ink) !important;
+	cursor: default !important;
+	user-select: text;
+}
+
+/* PrimeFaces controls */
+.ui-widget,
+.ui-widget input,
+.ui-widget select,
+.ui-widget textarea,
+.ui-widget button {
+	font-family: inherit;
+}
+
+.ui-inputfield,
+.ui-selectonemenu,
+.ui-selectonemenu .ui-selectonemenu-label,
+.ui-inputtextarea {
+	max-width: 100%;
+	border: 1px solid #cbd8d0 !important;
+	border-radius: 10px !important;
+	background: #fff !important;
+	color: var(--ink) !important;
+	box-shadow: none !important;
+}
+
+.ui-inputfield,
+.ui-inputtextarea {
+	min-height: 2.75rem;
+	padding: 0.65rem 0.8rem !important;
+}
+
+.sortu-formularioa .ui-selectonemenu {
+	flex: 1 1 0;
+	min-width: 0;
+	width: auto !important;
+}
+
+.sortu-formularioa .ui-selectonemenu .ui-selectonemenu-label {
+	padding-right: 3rem !important;
+	white-space: nowrap;
+}
+
+.sortu-formularioa .ui-selectonemenu .ui-selectonemenu-trigger {
+	width: 2.5rem;
+}
+
+.ui-inputtextarea {
+	min-height: 7rem;
+	resize: vertical;
+}
+
+.ui-inputfield:focus,
+.ui-inputtextarea:focus,
+.ui-selectonemenu.ui-state-focus {
+	border-color: var(--brand) !important;
+	box-shadow: 0 0 0 3px rgba(18, 107, 92, 0.13) !important;
+}
+
+.ui-inputfield.readonly {
+	background: #f6f8f6 !important;
+}
+
+.ui-button,
+button.ui-button,
+a.ui-button {
+	min-height: 2.65rem;
+	padding: 0.68rem 1rem !important;
+	border: 1px solid var(--brand) !important;
+	border-radius: 10px !important;
+	background: var(--brand) !important;
+	color: #fff !important;
+	font-size: 0.9rem !important;
+	font-weight: 650 !important;
+	line-height: 1.2;
+	box-shadow: 0 3px 8px rgba(18, 107, 92, 0.12) !important;
+	transition: transform 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.ui-button:hover,
+button.ui-button:hover,
+a.ui-button:hover {
+	transform: translateY(-1px);
+	border-color: var(--brand-dark) !important;
+	background: var(--brand-dark) !important;
+	box-shadow: 0 6px 14px rgba(18, 107, 92, 0.18) !important;
+}
+
+.ui-button:focus-visible,
+a.ui-button:focus-visible,
+button.ui-button:focus-visible {
+	outline: 3px solid rgba(232, 173, 82, 0.7) !important;
+	outline-offset: 2px;
+}
+
+.ui-button.ui-state-disabled,
+.ui-button:disabled {
+	transform: none;
+	border-color: #b9c7bf !important;
+	background: #c8d2cc !important;
+	color: #61716a !important;
+	box-shadow: none !important;
+	opacity: 0.75;
+}
+
+.ui-button-danger,
+.ui-button.ui-button-danger {
+	border-color: var(--danger) !important;
+	background: var(--danger) !important;
+}
+
+.ui-button-danger:hover,
+.ui-button.ui-button-danger:hover {
+	border-color: #943b35 !important;
+	background: #943b35 !important;
+}
+
+.igo-botoia .ui-fileupload-buttonbar {
+	padding: 0 !important;
+	border: 0 !important;
+	background: transparent !important;
+}
+
+.igo-botoia .ui-fileupload-content {
+	display: none !important;
+}
+
+.ui-datepicker,
+.ui-calendar .ui-inputfield {
+	border-radius: 12px !important;
+}
+
+/* Messages and validation */
+.mezuak,
+.ui-messages {
+	width: min(680px, 100%);
+	margin: 1.2rem auto 0;
+}
+
+.ui-messages .ui-messages-info,
+.ui-messages .ui-messages-warn,
+.ui-messages .ui-messages-error,
+.ui-message {
+	border-radius: 10px;
+}
+
+.ui-message-error,
+.ui-message-warn {
+	font-size: 0.82rem;
+}
+
+@media (max-width: 760px) {
+	body {
+		padding-bottom: 1.5rem;
+	}
+
+	.app-header {
+		margin-bottom: 1.25rem;
+		padding: 0.75rem 1rem;
+	}
+
+	.header-form {
+		gap: 0.6rem;
+	}
+
+	.erabiltzaile-izena {
+		font-size: 0.82rem;
+	}
+
+	.hasiera-form,
+	.reglog-form {
+		min-height: 0;
+		padding: 2.25rem 1.25rem;
+	}
+
+	.hasiera-form .botoiak,
+	.reglog-form .botoiak {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.hasiera-form .botoiak .ui-button,
+	.reglog-form .botoiak .ui-button {
+		width: 100%;
+	}
+
+	.login-form .eremua,
+	.register-form .eremua {
+		grid-template-columns: 1fr;
+		gap: 0.35rem;
+	}
+
+	.login-form .eremua label,
+	.register-form .eremua label {
+		text-align: left;
+	}
+
+	.sortu-formularioa,
+	.ikusi-form {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.sortu-formularioa .eremua > label {
+		flex-basis: 95px;
+	}
+
+	.ui-datatable {
+		overflow-x: auto;
+	}
+
+	.ui-datatable table {
+		min-width: 620px;
+	}
+}
+
+@media (max-width: 480px) {
+	.hasiera-form,
+	.reglog-form,
+	.login-form,
+	.register-form,
+	.sortu-formularioa,
+	.bilatu-form,
+	.ikusi-form {
+		width: calc(100% - 1rem);
+		border-radius: 14px;
+	}
+
+	.login-form,
+	.register-form {
+		padding: 1.4rem 1rem;
+	}
+
+	.bilatu-form,
+	.sortu-formularioa,
+	.ikusi-form {
+		padding: 1rem;
+	}
+
+	.bilatu-form > .eremua:first-of-type {
+		align-items: stretch;
+	}
+
+	.bilatu-form > .eremua:first-of-type .ui-inputfield {
+		flex-basis: 100%;
+	}
+
+	.ikusi-form .eremua {
+		flex-direction: column;
+		gap: 0.4rem;
+	}
+
+	.ikusi-form .eremua > label {
+		padding-top: 0;
+	}
+
+	.ikusi-form .botoiak .ui-button {
+		flex: 1 1 100%;
+	}
+
+	.ui-datatable table {
+		min-width: 560px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
