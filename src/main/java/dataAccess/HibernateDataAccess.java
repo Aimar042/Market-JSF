@@ -31,6 +31,7 @@ public class HibernateDataAccess {
 	private static final String basePath = "src/main/resources/images/";
 
 	public HibernateDataAccess() {
+		initializeDB();
 	}
 
 	public void initializeDB() {

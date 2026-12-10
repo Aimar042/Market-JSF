@@ -34,6 +34,7 @@ public class BilatuEskaintzakBean implements Serializable {
 	private String tituloa;
 	private boolean bilatua = false;
 	private boolean erosia = false;
+	private boolean favorito = false;
 	private Sale aukeratutakoEskaintza;
 	private String file64;
 	private Integer azkenEskaintzaId;
@@ -66,7 +67,7 @@ public class BilatuEskaintzakBean implements Serializable {
 		return "atzera";
 	}
 	
-	public void bilatu() {
+	public String bilatu() {
 		eskaintzak = new ArrayList<>();
 		List<Sale> esk = facadeBL.getSales(tituloa);
 		for (Sale sale : esk) {
@@ -78,11 +79,21 @@ public class BilatuEskaintzakBean implements Serializable {
 		
 		eskaintzaKop = eskaintzak.size();
 		this.bilatua = true;
+		return "bilatu";
 	}
 	
 	public String bistaratuEskaintza(Sale eskaintza) {
 		this.aukeratutakoEskaintza = eskaintza;
 		this.erosia = eskaintza.isPurchased();
+		this.favorito = false;
+		if (!this.erosia) {
+			try {
+				this.favorito = facadeBL.isInFavorites(loginbean.getSeller().getEmail(), eskaintza.getSaleNumber());
+			} catch (UserNotExistException e) {
+				FacesContext.getCurrentInstance().addMessage(null,
+						new FacesMessage(FacesMessage.SEVERITY_ERROR, "Ez duzu sesiorik hasi", null));
+			}
+		}
 		return "bistaratu";
 	}
 	
@@ -92,6 +103,7 @@ public class BilatuEskaintzakBean implements Serializable {
 			FacesContext.getCurrentInstance().addMessage(null,
 					new FacesMessage("Eskaintza ongi erosia izan da!", null));
 			erosia = true;
+			favorito = false;
 		} catch (SaleNotExistException e) {
 			FacesContext.getCurrentInstance().addMessage(null,
 					new FacesMessage(FacesMessage.SEVERITY_ERROR, "Barkatu, baina eskaintza ez da existitzen", null));
@@ -109,6 +121,7 @@ public class BilatuEskaintzakBean implements Serializable {
 			facadeBL.addFavorite(loginbean.getSeller().getEmail(), aukeratutakoEskaintza.getSaleNumber());
 			FacesContext.getCurrentInstance().addMessage(null,
 					new FacesMessage(FacesMessage.SEVERITY_INFO, "Eskaintza ongi gehitu da gustokoen zerrendara", null));
+			favorito = true;
 		} catch (UserNotExistException e) {
 			FacesContext.getCurrentInstance().addMessage(null,
 					new FacesMessage(FacesMessage.SEVERITY_ERROR, "Ez duzu sesiorik hasi", null));
@@ -125,13 +138,7 @@ public class BilatuEskaintzakBean implements Serializable {
 	}
 	
 	public boolean isInFavorites() {
-		try {
-			return facadeBL.isInFavorites(loginbean.getSeller().getEmail(), aukeratutakoEskaintza.getSaleNumber());
-		} catch (UserNotExistException e) {
-			FacesContext.getCurrentInstance().addMessage(null,
-					new FacesMessage(FacesMessage.SEVERITY_ERROR, "Ez duzu sesiorik hasi", null));
-			return false;
-		}
+		return favorito;
 	}
 	
 	public String getFile64() {

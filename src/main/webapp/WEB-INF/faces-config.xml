@@ -135,4 +135,70 @@ https://jakarta.ee/xml/ns/jakartaee/web-facesconfig_3_0.xsd"
 			<redirect/>
 		</navigation-case>
 	</navigation-rule>
+	
+	<!-- Gustokoa bistaratu -->
+	<navigation-rule>
+		<display-name>GustokoakIkusi.xhtml</display-name>
+		<from-view-id>/GustokoakIkusi.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>bistaratuGus</from-outcome>
+			<to-view-id>/GustokoaBistaratu.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+	</navigation-rule>
+	
+	<!-- Gustokoa bistaratu orritik atzera joateko -->
+	<navigation-rule>
+		<display-name>GustokoaBistaratu.xhtml</display-name>
+		<from-view-id>/GustokoaBistaratu.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>atzera</from-outcome>
+			<to-view-id>/GustokoakIkusi.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+	</navigation-rule>
+	
+	<!-- Gustokoen ikusketetatik atzera joan -->
+	<navigation-rule>
+		<display-name>GustokoakIkusi.xhtml</display-name>
+		<from-view-id>/GustokoakIkusi.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>atzeraGus</from-outcome>
+			<to-view-id>/Main.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+	</navigation-rule>
+	
+	<!-- Main orritik gustoakoak kargatu -->
+	<navigation-rule>
+		<display-name>Main.xhtml</display-name>
+		<from-view-id>/Main.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>gustokoak</from-outcome>
+			<to-view-id>/GustokoakIkusi.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+	</navigation-rule>
+	
+	<!-- Main orritik erositakoak kargatu -->
+	<navigation-rule>
+		<display-name>Main.xhtml</display-name>
+		<from-view-id>/Main.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>erositakoak</from-outcome>
+			<to-view-id>/ErositakoakIkusi.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+	</navigation-rule>
+	
+	<!-- Main orritik eskaintzak kargatu -->
+	<navigation-rule>
+		<display-name>Main.xhtml</display-name>
+		<from-view-id>/Main.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>bilatu</from-outcome>
+			<to-view-id>/BilatuEskaintzak.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+	</navigation-rule>
 </faces-config>

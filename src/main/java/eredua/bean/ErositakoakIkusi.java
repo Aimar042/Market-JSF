@@ -34,11 +34,12 @@ public class ErositakoakIkusi implements Serializable {
 	private String file64;
 	private Integer azkenEskaintzaId;
 
-	public void bilatu() {
+	public String bilatu() {
 		erosiak = facadeBL.getPurchases(loginbean.getSeller().getEmail(), title);
 
 		erositakoKop = erosiak.size();
 		setBilatua(true);
+		return "erositakoak";
 	}
 
 	public String atzeraEgin() {
