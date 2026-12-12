@@ -138,4 +138,9 @@ public class BLFacadeImplementation implements BLFacade {
 		}
 		return false;		
 	}
+	
+	public List<Sale> getSalesDate(Date data) {
+		List<Sale> sales = dbManager.getSalesDate(data);
+		return sales;
+	}
 }

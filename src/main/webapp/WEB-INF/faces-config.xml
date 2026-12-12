@@ -201,4 +201,48 @@ https://jakarta.ee/xml/ns/jakartaee/web-facesconfig_3_0.xsd"
 			<redirect/>
 		</navigation-case>
 	</navigation-rule>
+	
+	<!-- Main orritik eskaintzak data bidez kargatu -->
+	<navigation-rule>
+		<display-name>Main.xhtml</display-name>
+		<from-view-id>/Main.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>bilatudat</from-outcome>
+			<to-view-id>/BilatuDatarekinEskaintzak.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+	</navigation-rule>
+	
+	<!-- Main orrira itzuli BilatuDatarekinEskaintzak orritik -->
+	<navigation-rule>
+		<display-name>BilatuDatarekinEskaintzak.xhtml</display-name>
+		<from-view-id>/BilatuDatarekinEskaintzak.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>atzera</from-outcome>
+			<to-view-id>/Main.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+	</navigation-rule>
+	
+	<!-- BilatuDatarekinEskaintzak itzuli eskaintzaDataBistaratu orritik -->
+	<navigation-rule>
+		<display-name>EskaintzaDataBistaratu.xhtml</display-name>
+		<from-view-id>/EskaintzaDataBistaratu.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>atzera</from-outcome>
+			<to-view-id>/BilatuDatarekinEskaintzak.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+	</navigation-rule>
+	
+	<!--BilatuDatarekinEskaintzak orritik eskaintza bistaratu-->
+	<navigation-rule>
+		<display-name>BilatuDatarekinEskaintzak.xhtml</display-name>
+		<from-view-id>/BilatuDatarekinEskaintzak.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>bistaratu</from-outcome>
+			<to-view-id>/EskaintzaDataBistaratu.xhtml</to-view-id>
+			<redirect/>
+		</navigation-case>
+	</navigation-rule>
 </faces-config>

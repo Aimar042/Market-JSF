@@ -31,7 +31,6 @@ public class HibernateDataAccess {
 	private static final String basePath = "src/main/resources/images/";
 
 	public HibernateDataAccess() {
-		initializeDB();
 	}
 
 	public void initializeDB() {
@@ -372,6 +371,21 @@ public class HibernateDataAccess {
 			}
 
 			return new ArrayList<Sale>(seller.getFavorites());
+		} finally {
+			em.close();
+		}
+	}
+	
+	public List<Sale> getSalesDate(Date data) {
+		System.out.println(">> DataAccess: getProducts=> from= " + data);
+		EntityManager em = JPAUtil.getEntityManager();
+		try {
+			TypedQuery<Sale> query = em.createQuery("SELECT s FROM Sale s WHERE s.pubDate = :parametroa", Sale.class);
+			query.setParameter("parametroa", data);
+			return query.getResultList();
+		} catch (Exception e) {
+			e.printStackTrace();
+			return new ArrayList<>();
 		} finally {
 			em.close();
 		}

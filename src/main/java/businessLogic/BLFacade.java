@@ -83,4 +83,6 @@ public interface BLFacade {
 	public List<Sale> getFavorites(String email) throws UserNotExistException;
 	
 	public boolean isInFavorites(String email, Integer saleNumber) throws UserNotExistException ;
+	
+	public List<Sale> getSalesDate(Date data);
 }

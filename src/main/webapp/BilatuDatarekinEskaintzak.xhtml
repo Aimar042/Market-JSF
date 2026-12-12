@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core" xmlns:p="http://primefaces.org/ui" xmlns:ui="jakarta.faces.facelets">
+<f:view>
+	<h:head>
+		<title>Ikusi eskaintzak dataren arabera</title>
+		<h:outputStylesheet library="css" name="market-ui-v3.css" target="body" />
+	</h:head>
+	<h:body>
+		<ui:include src="/WEB-INF/facelets/templates/Header.xhtml" />
+		
+		<h:form id="formularioa" styleClass="bilatu-form">
+			<h3>Eskaintzak bilatu (Filtratzeko data bat aukeratu eta bilatu sakatu)</h3>
+			<div class="eremua">
+				<div class="eremua eremua-bertikala">
+					<p:outputLabel for="data" value="Dataren bidez filtratzeko aukera"/>
+					<p:datePicker id="data" 
+								  value="#{databila.pubdate}" 
+								  inline="true"
+								  required="true"
+								  requiredMessage="Eskaintzak argitarapen data bat eduki behar du"
+								  mindate="#{databila.minDate}"
+					/>
+				</div>
+				<p:commandButton id="bilatu-botoia" value="Bilatu" action="#{databila.bilatu}" process="@this data" update="aurkitutakoa"/>
+				<p:commandButton id="atzera-botoia" value="Atzera joan" action="#{databila.atzeraEgin()}"/>
+			</div>
+			
+			<div class="eremua">
+				<h:panelGroup id="aurkitutakoa" layout="block">
+					<p:dataTable id="taula" var="eskaintza" value="#{databila.eskaintzak}" rendered="#{databila.bilatua}" emptyMessage="Ez da eskaintzarik aurkitu">
+						<f:facet name="header"> 
+							<h:outputText value="Eskaintzak (Lupa klikatu eskaintza ikusteko)" rendered="#{not empty databila.eskaintzak}"/>
+						</f:facet>
+						
+						<p:column headerText="Tituloa" style="text-align: left;">
+							<h:outputText value="#{eskaintza.title}"/>
+						</p:column>
+						
+						<p:column headerText="Prezioa" style="text-align: center;">
+							<h:outputText value="#{eskaintza.price}">
+								<f:convertNumber pattern="0.##" />
+							</h:outputText>
+							<h:outputText value=" €" />
+						</p:column>
+						
+						<p:column headerText="Argitarapen eguna" style="text-align: center;">
+							<h:outputText value="#{eskaintza.publicationDate}">
+								<f:convertDateTime pattern="yyyy/MM/dd HH:mm" timeZone="Europe/Madrid" />
+							</h:outputText>
+						</p:column>
+						
+						<p:column style="width: 3rem; text-align: center;">
+							<p:commandButton id="ikusi-botoia" icon="pi pi-search" title="ikusi" action="#{databila.bistaratuEskaintza(eskaintza)}"/>
+						</p:column>
+						<f:facet name="footer"> 
+							<h:outputText value="Guztira #{databila.eskaintzaKop} aurkitu dira" rendered="#{not empty databila.eskaintzak}"/> 
+						</f:facet>
+					</p:dataTable>
+				</h:panelGroup>
+			</div>
+		</h:form>
+	</h:body>
+</f:view>
+</html>

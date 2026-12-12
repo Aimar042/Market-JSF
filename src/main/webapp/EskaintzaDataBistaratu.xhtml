@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core" xmlns:p="http://primefaces.org/ui" xmlns:ui="jakarta.faces.facelets">
+<f:view>
+	<h:head>
+		<title>Ikusi eskaintza</title>
+		<h:outputStylesheet library="css" name="market-ui-v3.css" target="body" />
+	</h:head>
+	<h:body>
+		<ui:include src="/WEB-INF/facelets/templates/Header.xhtml" />
+		
+		<h:form styleClass="ikusi-form"> 
+			<div class="eremuak-ezker">
+				<div class="eremua">
+					<p:outputLabel for="tituloa" value="Tituloa: "/>
+					<p:inputText styleClass="readonly" id="tituloa" value="#{databila.aukeratutakoEskaintza.title}" readonly="true"/>
+				</div>
+				
+				<div class="eremua">
+					<p:outputLabel for="deskripzioa" value="Deskripzioa: "/>
+					<p:inputTextarea styleClass="readonly" id="deskripzioa" value="#{databila.aukeratutakoEskaintza.description}" readonly="true"/>
+				</div>
+				
+				<div class="eremua">
+					<p:outputLabel for="prezioa" value="Prezioa: "/>
+					<p:inputText styleClass="readonly" id="prezioa" value="#{databila.aukeratutakoEskaintza.price} €" readonly="true"/>
+				</div>
+				
+				<div class="eremua">
+					<p:outputLabel for="egoera" value="Egoera: " />
+					<p:inputText styleClass="readonly" id="egoera" value="#{databila.egoeraToString()}" readonly="true"/>
+					
+				</div>
+				
+				<div class="eremua botoiak">
+					<p:commandButton id="atzera-botoia" value="Atzera joan" action="#{databila.bistaratutikAtzera()}"/>
+					<p:outputPanel id="erosketaGune">
+						<p:commandButton id="erosi-botoia" disabled="#{databila.erosia}" value="Erosi" action="#{databila.erosiEskaintza()}" update="mezuak erosketaGune gustokoak"/>
+					</p:outputPanel>
+					<p:outputPanel id="gustokoak">
+						<p:commandButton id="gustoko-botoia" value="Gustokoetan gorde" action="#{databila.gustokoetaraGehitu()}" update="mezuak gustokoak" disabled="#{databila.isInFavorites() or databila.erosia}"/>
+					</p:outputPanel>	
+				</div>
+			</div>
+			
+			<div class="eremuak-eskuin">
+				<h:panelGroup id="irudia" styleClass="irudia #{not empty databila.file64 ? 'irudia-kargatuta' : ''}" layout="block">
+					<h:outputText value="Eskaintza honek ez du argazkirik" rendered="#{empty databila.file64}" />
+					<h:graphicImage value="#{databila.file64}" width="450px" rendered="#{not empty databila.file64}"/>
+				</h:panelGroup>
+				
+				<div class="eremua">
+				<p:outputLabel for="data" value="Argitarapen data: " />
+					<h:outputText id="data" value="#{databila.aukeratutakoEskaintza.publicationDate}">
+						<f:convertDateTime pattern="yyyy/MM/dd HH:mm" timeZone="Europe/Madrid" />
+					</h:outputText>
+				</div>
+			</div>
+			<p:messages id="mezuak" styleClass="mezuak"/>
+		</h:form>
+	</h:body>
+</f:view>
+</html>
